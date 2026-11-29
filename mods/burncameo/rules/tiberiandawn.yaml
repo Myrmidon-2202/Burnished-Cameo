@@ -305,7 +305,6 @@ E2:
 		AddToArmyValue: true
 	Buildable:
 		BuildPaletteOrder: 20
-		Queue: Infantry.GDI, RAInfantry.GDI, Infantry.Nod, RAInfantry.Nod
 		Description: actor-e3.description
 	Mobile:
 		Speed: 50
@@ -339,7 +338,7 @@ E3.GDI:
 		Name: GDI Rocket Soldier
 	# Inherits@decoration: ^GDIRankDecoration
 	Buildable:
-		Prerequisites: ~pyle, ~!upgdimissilesoldier
+		Prerequisites: pyle
 		Queue: Infantry.GDI
 	Armament@PRIMARY: ##########
 		Weapon: Rockets
@@ -362,7 +361,7 @@ E3.Nod:
 		Name: Nod Rocket Soldier
 	# Inherits@decoration: ^NodRankDecoration
 	Buildable:
-		Prerequisites: ~hand, ~!upchemicalrocket
+		Prerequisites: hand
 		Queue: Infantry.Nod
 
 E4:
@@ -2118,6 +2117,8 @@ PYLE:
 		Name: GDI Barracks
 	ProvidesPrerequisite:
 		Prerequisite: barracks
+	ProvidesPrerequisite@2:
+		Prerequisite: pyle
 	Buildable:
 		Prerequisites: ~fact.gdi, nuke
 	Building:

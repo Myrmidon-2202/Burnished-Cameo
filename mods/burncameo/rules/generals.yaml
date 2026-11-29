@@ -933,7 +933,7 @@ GENE6:
 		Prerequisites:
 			1: !susa_armor, ~!anysgla, ~!anyschina
 		EffectSequence: idle
-	SpawnActorPower@spydrone:
+	SpawnAircraftActorPower@spydrone:
 		PauseOnCondition: lowpower
 		Icons:
 			1: usaspydrone
@@ -952,7 +952,6 @@ GENE6:
 		SupportPowerPaletteOrder: 20
 		OrderName: SpydronePower
 		StartFullyCharged: true
-		EffectSequence: idle
 	# ParatroopersPower@usaparadrop1:
 	# 	PauseOnCondition: lowpower
 	# 	Prerequisites: upusaparadrop1, !upusaparadrop2
@@ -12970,11 +12969,15 @@ usaspydronepower:
 	Aircraft:
 		TurnSpeed: 56
 		Speed: 120
+		IdleSpeed: 120
 		Repulsable: False
 		CruiseAltitude: 3060
 		AltitudeVelocity: 3060
 		MaximumPitch: 255
-		VTOL: true
+		VTOL: false
+		IdleBehavior: None
+		TakeOffOnCreation: true
+		LandableTerrainTypes: Rock
 	RenderSprites:
 		Image: usaspydrone
 	DetectCloaked:

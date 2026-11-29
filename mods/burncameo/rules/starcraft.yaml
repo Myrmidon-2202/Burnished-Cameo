@@ -7096,7 +7096,7 @@ SCARCHON:
 	Buildable:
 		BuildPaletteOrder: 40
 		Prerequisites: sctemplararchives
-		Queue: Vehicle.Protoss
+		Queue: Infantry.Protoss
 		Description: actor-scarchon.description
 	Mobile:
 		Speed: 75
@@ -8421,8 +8421,8 @@ SCOVERLORD:
 	ProvidesPrerequisite@buildingname:
 	Buildable:
 		BuildPaletteOrder: 0
-		Prerequisites: ~schatchery
-		Queue: Infantry, RAInfantry
+		Prerequisites: schatchery
+		Queue: Infantry.Zerg
 		Description: actor-scoverlord.description
 	Aircraft:
 		TurnSpeed: 6
