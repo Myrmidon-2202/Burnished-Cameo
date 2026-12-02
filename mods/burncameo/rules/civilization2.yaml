@@ -1040,6 +1040,31 @@ civ2_minecart:
 	Voiced:
 		VoiceSet: voiceWorm
 
+civ2_caravan:
+	Inherits: ^civ2_base_unit
+	Buildable:
+		BuildPaletteOrder: 10
+		Description: Basic Melee Infantry. Slow but can take some damage.
+		BuildDuration: 150
+	Valued:
+		Cost: 500
+	Tooltip:
+		Name: Caravan
+
+civ2_explorer:
+	Inherits: ^civ2_base_unit
+	Buildable:
+		BuildPaletteOrder: 10
+		Prerequisites: ~civ2_district_production_bronze
+		Description: Scout unit, very fast.
+		BuildDuration: 50
+	-Armament:
+	Mobile:
+		Speed: 150
+	Valued:
+		Cost: 200
+	Tooltip:
+		Name: Explorer
 
 civ2_warrior:
 	Inherits: ^civ2_base_unit
@@ -1050,19 +1075,9 @@ civ2_warrior:
 	Buildable:
 		BuildPaletteOrder: 10
 		Prerequisites: ~civ2_district_production_bronze, ~!civ2_era_classic
-		Queue: Infantry.CIV2
 		Description: Basic Melee Infantry. Slow but can take some damage.
 		BuildDuration: 150
 		# BuildDurationModifier: 100
-
-civ2_phalanx:
-	Inherits: ^civ2_base_unit
-	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic
-	Valued:
-		Cost: 500
-	Tooltip:
-		Name: Phalanx
 
 civ2_archer:
 	Inherits: ^civ2_base_unit
@@ -1072,34 +1087,61 @@ civ2_archer:
 		Name: Archer
 	Buildable:
 		Prerequisites: ~civ2_district_production_bronze, ~!civ2_era_classic
+		Description: Basic Ranged Infantry.
+		BuildDuration: 150
 	Armament:
 		Weapon: wc2arrowFire
 		FireDelay: 7
 	Voiced:
 		VoiceSet: wc2voicehumanelvenarcher
 
+civ2_phalanx:
+	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic, ~!civ2_era_medieval
+		Description: Sturdy Infantry, good vs ground.
+		BuildDuration: 150
+	Valued:
+		Cost: 700
+	Tooltip:
+		Name: Phalanx
+
 civ2_legion:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic, ~!civ2_era_medieval
+		Description: Heavy Infantry, good vs ground.
+		BuildDuration: 150
 	Valued:
-		Cost: 500
+		Cost: 800
 	Tooltip:
 		Name: Legion
 
 civ2_pikeman:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~!civ2_era_medieval
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_medieval, ~!civ2_era_modern
+		Description: Anti Calvary Infantry.
+		BuildDuration: 150
 	Valued:
-		Cost: 500
+		Cost: 400
 	Tooltip:
 		Name: Pikeman
 
 civ2_musketeers:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_industrial, ~!civ2_era_modern
+		Description: Early Ranged Infantry.
+		BuildDuration: 150
+	Armament@PRIMARY: ##########
+		Weapon: CHGuardRifle
+	Armament@GARRISONED: ##########
+		Name: garrisoned
+		Weapon: CHGuardRifle
+		MuzzleSequence: muzzle
+	AttackFrontal:
+		FacingTolerance: 0
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1107,6 +1149,10 @@ civ2_musketeers:
 
 civ2_fanatics:
 	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic, ~!civ2_era_medieval
+		Description: Defensive Infantry.
+		BuildDuration: 150
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1114,6 +1160,10 @@ civ2_fanatics:
 
 civ2_partisans:
 	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_medieval,  ~!civ2_era_industrial
+		Description: Advanced Defensive Infantry.
+		BuildDuration: 150
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1121,6 +1171,12 @@ civ2_partisans:
 
 civ2_alpinetroops:
 	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_industrial
+		Description: Fast Infantry.
+		BuildDuration: 150
+	Mobile:
+		Speed: 100
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1128,43 +1184,132 @@ civ2_alpinetroops:
 
 civ2_riflemen:
 	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
+		Description: General Infantry.
+		BuildDuration: 150
 	Valued:
-		Cost: 500
+		Cost: 300
 	Tooltip:
 		Name: Riflemen
+	Armament:
+		Weapon: RA2M60
 
 civ2_marines:
 	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
+		Description: Amphibious Infantry.
+		BuildDuration: 150
 	Valued:
-		Cost: 500
+		Cost: 300
 	Tooltip:
 		Name: Marines
+	Armament:
+		Weapon: GuardianGIMG
+	AttackFrontal:
+		Voice: Attack
+		FacingTolerance: 0
+	AttackMove:
+		Voice: Attack
+	WithInfantryBody:
+		-DefaultAttackSequence:
+		AttackSequences:
+			primary: shoot
+	Mobile:
+		Locomotor: amphibius
+		TurnSpeed: 44
+		Speed: 138
+
+civ2_marines2:
+	Inherits: ^civ2_base_unit
+	Inherits@Template: ^MeleeInfantryTemplate
+	Inherits@anim: ^RA2Infantry
+	Inherits@swim: ^WithSwimsuit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern, disabled
+		Description: Amphibious Infantry.
+		BuildDuration: 150
+	Valued:
+		Cost: 800
+	Tooltip:
+		Name: Marines
+	Armament:
+		Weapon: RA2MP5
+	AttackFrontal:
+		Voice: Attack
+		FacingTolerance: 0
+	AttackMove:
+		Voice: Attack
+	WithInfantryBody:
+		-DefaultAttackSequence:
+		AttackSequences:
+			primary: shoot
+	Voiced:
+		VoiceSet: SealVoice
+	RenderSprites:
+		Palette: td_temperat
+	WithIdleOverlay:
+		Sequence: smallflag
 
 civ2_paratroopers:
 	Inherits: ^civ2_base_unit
+	Inherits: ^JumpjetInfantry
+	Inherits@EXPERIENCE: ^GainsExperienceRA2
+	Inherits@AUTOTARGET: ^AutoTargetAllAssaultMove
+	Inherits@detect: ^GenericAirDetector
+	Inherits@VOICES: ^WithFeedbackVoiceLines
 	Valued:
-		Cost: 500
+		Cost: 600
 	Tooltip:
 		Name: Paratroopers
-
-civ2_mechinf:
-	Inherits: ^civ2_base_unit
+	UpdatesPlayerStatistics:
+		AddToArmyValue: true
 	Buildable:
+		BuildPaletteOrder: 20
 		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
-	Valued:
-		Cost: 500
-	Tooltip:
-		Name: Mechanized Infantry
-
-civ2_horsemen:
-	Inherits: ^civ2_base_unit
-	Valued:
-		Cost: 500
-	Tooltip:
-		Name: Horsemen
+		Description: Flying Infantry.
+		BuildDuration: 150
+		Queue: Infantry.CIV2
+	Aircraft:
+		TurnSpeed: 36
+		Speed: 180
+		IdealSeparation: 900
+		Voice: Move
+	Health:
+		HP: 17500
+#	ChangesHealth@SelfHealing:
+#		Step: 7
+	Armament@PRIMARY:
+		Weapon: ra2roktgun
+	Voiced:
+		VoiceSet: RocketeerVoice
+	DeathSounds:
+	-WithShadow:
+	Selectable:
+		Bounds: 512, 768
+	FirepowerMultiplier@FirerateCompensation:
+		Modifier: 40
+	RenderSprites:
+		# PlayerPalette: playerra2
+	# ReloadDelayMultiplier@upgrade:
+	# 	Modifier: 66
+	# 	RequiresCondition: upra2rock
+	# DamageMultiplier@upgrade:
+	# 	Modifier: 75
+	# 	RequiresCondition: upra2rock
+	# GrantConditionOnPrerequisite@Upgrade:
+	# 	Condition: upra2rock
+	# 	Prerequisites: upra2rock
+	# ProducibleWithLevel@spyinfantry:
+	# 	Prerequisites: infantry.upgraded
 
 civ2_chariot:
 	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic, ~!civ2_era_medieval
+		Description: Early Mounted Infantry.
+		BuildDuration: 150
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1172,13 +1317,42 @@ civ2_chariot:
 
 civ2_elephant:
 	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic, ~!civ2_era_medieval
+		Description: Very strong heavy calvary.
+		BuildDuration: 150
+	Armor:
+		Type: Heavy
+	Health:
+		HP: 400000
+	Armament:
+		Weapon: UltraliskHusk
+		FireDelay: 3
+	AttackFrontal:
+		FacingTolerance: 0
+	AutoTarget:
+		ScanRadius: 10
+		InitialStance: AttackAnything
 	Valued:
-		Cost: 500
+		Cost: 2000
 	Tooltip:
 		Name: Elephant
 
+civ2_horsemen:
+	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic, ~!civ2_era_medieval
+		Description: Basic calvary.
+		BuildDuration: 150
+	Valued:
+		Cost: 500
+	Tooltip:
+		Name: Horsemen
+
 civ2_crusaders:
 	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_medieval, ~!civ2_era_industrial
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1186,6 +1360,8 @@ civ2_crusaders:
 
 civ2_knights:
 	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_medieval, ~!civ2_era_industrial 
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1193,6 +1369,8 @@ civ2_knights:
 
 civ2_dragoons:
 	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_medieval, ~!civ2_era_industrial
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1207,10 +1385,27 @@ civ2_calvary:
 	Tooltip:
 		Name: Calvary
 
+civ2_mechinf:
+	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
+		Description: Light anti-infantry.
+		BuildDuration: 150
+	Armament:
+		Weapon: M60mg
+	Valued:
+		Cost: 500
+	Tooltip:
+		Name: Mechanized Infantry
+
 civ2_armor:
 	Inherits: ^civ2_base_unit
 	Buildable:
 		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
+		Description: Medium tank.
+		BuildDuration: 150
+	Armament:
+		Weapon: 90mm
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1218,6 +1413,14 @@ civ2_armor:
 
 civ2_catapult:
 	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~!civ2_era_medieval
+		Description: Early Artillery.
+		BuildDuration: 150
+	AttackFrontal:
+		FacingTolerance: 0
+	Armament:
+		Weapon: catapultfire
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1225,6 +1428,12 @@ civ2_catapult:
 
 civ2_cannon:
 	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_medieval, ~!civ2_era_industrial
+		Description: Basic Artillery.
+		BuildDuration: 150
+	Armament:
+		Weapon: wc2lightshipFire
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1232,6 +1441,13 @@ civ2_cannon:
 
 civ2_artillery:
 	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_industrial, ~!civ2_era_modern
+		Description: Strong Artillery.
+		BuildDuration: 150
+	Armament:
+		Weapon: 155mm
+		LocalOffset: 624,0,208
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1241,6 +1457,10 @@ civ2_howitzer:
 	Inherits: ^civ2_base_unit
 	Buildable:
 		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
+		Description: Best Artillery.
+		BuildDuration: 150
+	Armament:
+		Weapon: SiegeTankSiegeCannon
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1257,6 +1477,8 @@ civ2_nuclearmissile:
 
 civ2_diplomat:
 	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic, ~!civ2_era_medieval
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1264,24 +1486,12 @@ civ2_diplomat:
 
 civ2_spy:
 	Inherits: ^civ2_base_unit
+	Buildable:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_industrial
 	Valued:
 		Cost: 500
 	Tooltip:
 		Name: Spy
-
-civ2_caravan:
-	Inherits: ^civ2_base_unit
-	Valued:
-		Cost: 500
-	Tooltip:
-		Name: Caravan
-
-civ2_explorer:
-	Inherits: ^civ2_base_unit
-	Valued:
-		Cost: 500
-	Tooltip:
-		Name: Explorer
 
 ####################################################################################################
 #		AIRCRAFT
@@ -1939,7 +2149,7 @@ CIV2_ERA_MODERN:
 		Cost: 5000
 	Buildable:
 		BuildPaletteOrder: 120
-		Prerequisites: ~civ2_era_industrial, civ2_advance_electronics, civ2_advance_plastics, civ2_advance_robotics
+		# Prerequisites: ~civ2_era_industrial, civ2_advance_electronics, civ2_advance_plastics, civ2_advance_robotics
 		Queue: Addons
 		Description: Moves your Civilization into the Modern era.
 		Icon: icon

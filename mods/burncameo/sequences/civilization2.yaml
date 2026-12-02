@@ -1101,6 +1101,321 @@ civ2_marines:
 		Filename: civilization_2_icons.png
 		Start: 44
 
+civ2_marines2:
+	# Inherits: ^RA2ArmedInfantry
+	# Inherits: ^WCInfantry
+	Inherits@flag: ^CIV2UnitFlag
+	smallflag:
+		Offset: -10, -10
+	stand:
+		Facings: 2
+		Combine:
+			marines21: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines22: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	run:
+		Facings: 2
+		Combine:
+			marines23: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines24: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	walk:
+		Facings: 2
+		Combine:
+			marines25: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines26: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	idle1:
+		Facings: 2
+		Combine:
+			marines27: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines28: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	idle2:
+		Facings: 2
+		Combine:
+			marines29: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines30: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	cheer:
+		Facings: 2
+		Combine:
+			marines31: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines32: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	die1:
+		Facings: 2
+		Combine:
+			marines33: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines34: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	die2:
+		Facings: 2
+		Combine:
+			marines35: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines36: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	die-crushed:
+		Facings: 2
+		Combine:
+			marines37: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines38: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	run:
+		Facings: 2
+		Combine:
+			marines1: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines2: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	idle1:
+	idle2:
+	# idle3:
+	# idle4:
+	swim-stand:
+		Facings: 2
+		Combine:
+			marines1: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines2: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	swim-idle1:
+		Facings: 2
+		Combine:
+			marines3: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines4: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	swim-idle2:
+		Facings: 2
+		Combine:
+			marines5: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines6: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	swim-run:
+		Facings: 2
+		Combine:
+			marines7: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines8: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	swim-die1:
+		Facings: 2
+		Combine:
+			marines9: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines10: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	swim-die2:
+		Facings: 2
+		Combine:
+			marines11: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines12: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	swim-shoot:
+		Facings: 2
+		Combine:
+			marines13: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines14: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	cheer:
+		Facings: 2
+		Combine:
+			marines15: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines16: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	swim-cheer:
+		Facings: 2
+		Combine:
+			marines17: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines18: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	paradrop:
+		Facings: 2
+		Combine:
+			marines19: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+			marines20: 
+				Filename: civilization2_units.shp
+				Length: 1
+				Frames: 12
+				FlipX: true
+	icon: 
+		Filename: civilization_2_icons.png
+		Start: 44
+
+# civ2_marines_old:
+# 	Inherits: ^WCInfantry
+# 	Inherits@flag: ^CIV2UnitFlag
+# 	smallflag:
+# 		Offset: -10, -10
+# 	Defaults: 
+# 		Filename: civilization2_units.shp
+# 		Scale: 1.0
+# 	idle: invisibleitem
+# 	stand:
+# 		Facings: 2
+# 		Combine:
+# 			marines1: 
+# 				Filename: civilization2_units.shp
+# 				Length: 1
+# 				Frames: 12
+# 			marines2: 
+# 				Filename: civilization2_units.shp
+# 				Length: 1
+# 				Frames: 12
+# 				FlipX: true
+# 	run:
+# 		Facings: 2
+# 		Combine:
+# 			marines3: 
+# 				Filename: civilization2_units.shp
+# 				Length: 1
+# 				Frames: 12
+# 			marines4: 
+# 				Filename: civilization2_units.shp
+# 				Length: 1
+# 				Frames: 12
+# 				FlipX: true
+# 	shoot:
+# 		Facings: 2
+# 		Combine:
+# 			marines5: 
+# 				Filename: civilization2_units.shp
+# 				Length: 1
+# 				Frames: 12
+# 			marines6: 
+# 				Filename: civilization2_units.shp
+# 				Length: 1
+# 				Frames: 12
+# 				FlipX: true
+# 	die:
+# 		Facings: 2
+# 		Combine:
+# 			marines7: 
+# 				Filename: civilization2_units.shp
+# 				Length: 1
+# 				Frames: 12
+# 			marines8: 
+# 				Filename: civilization2_units.shp
+# 				Length: 1
+# 				Frames: 12
+# 				FlipX: true
+# 	icon: 
+# 		Filename: civilization_2_icons.png
+# 		Start: 44
+
 civ2_paratroopers:
 	Inherits: ^WCInfantry
 	Inherits@flag: ^CIV2UnitFlag
