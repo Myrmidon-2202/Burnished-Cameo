@@ -1519,8 +1519,8 @@ tsgtweap:
 		Dimensions: 3,3
 		LocalCenterOffset: 0,-512,0
 	Selectable:
-		Bounds: 1280, 1280
-		DecorationBounds: 1280, 1024
+		Bounds: 2048, 2048
+		DecorationBounds: 2048, 2048
 	SelectionDecorations:
 	RevealsShroud:
 		Range: 4c0
@@ -6663,7 +6663,7 @@ tslpst:
 	Buildable:
 		BuildPaletteOrder: 120
 		Prerequisites: ~tsgtweap, tsgtradr
-		Queue: Vehicle,Tsgdi
+		Queue: Vehicle.Tsgdi
 		Description: actor-tslpst.description
 	Mobile:
 		Speed: 85
@@ -6711,9 +6711,8 @@ tslpstnod:
 		Prerequisites: ~tsntweap, tsntpulsnod, tsntradr
 		Queue: Vehicle.Tsnod
 		Description: actor-tslpstnod.description
-	RenderSprites:
+	RenderVoxels:
 		Image: tslpst
-		PlayerPalette: playertibsun
 
 deploytsgtweap:
 	Inherits: tsgtweap

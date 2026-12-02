@@ -214,8 +214,6 @@ Player:
 		Name: Fortress
 	ProvidesPrerequisite:
 		Prerequisite: barracks
-	ProvidesPrerequisite@2:
-		Prerequisite: swfort
 	Buildable:
 		BuildPaletteOrder: 100
 		Prerequisites: anyhq
@@ -265,6 +263,8 @@ Player:
 	Power:
 		Amount: -50
 	ProvidesPrerequisite@buildingname:
+	ProvidesPrerequisite@swfort:
+		Prerequisite: swfort
 	RenderSprites:
 		Image: swfort
 
@@ -392,8 +392,10 @@ swhq:
 		Cost: 1000
 	Tooltip:
 		Name: War Center
-	ProvidesPrerequisite:
+	ProvidesPrerequisite@hq:
 		Prerequisite: anyhq
+	ProvidesPrerequisite@swhq:
+		Prerequisite: swhq
 	Buildable:
 		BuildPaletteOrder: 70
 		Prerequisites: swproc, ~techlevel.medium
@@ -1673,7 +1675,7 @@ swhqre:
 		Produces: Upgrades
 	ProductionBar@Upgrades:
 		ProductionType: Upgrades
-	ProvidesPrerequisite:
+	ProvidesPrerequisite@Hqre:
 		Prerequisite: swhqre
 
 swreproc:
@@ -3485,8 +3487,8 @@ sweye:
 		Prerequisite: ionc
 	ExternalCondition@JAMMED:
 		Condition: jammed
-	ProvidesPrerequisite@2:
-		Prerequisite: tek
+	ProvidesPrerequisite@swtek:
+		Prerequisite: swtek
 	RenderSprites:
 		Image: sweyer
 
@@ -3543,7 +3545,7 @@ swtmpl:
 		Prerequisite: anyhq
 	Buildable:
 		BuildPaletteOrder: 100
-		Prerequisites: swhqr, ~techlevel.high, !nodnuke, ~mmswrebels
+		Prerequisites: swhqre, ~techlevel.high, !nodnuke, ~mmswrebels
 		Queue: Building, RABuilding
 		Description: actor-swtmpl.description
 	Building:
@@ -3608,8 +3610,8 @@ swtmpl:
 	ProvidesPrerequisite@buildingname:
 	ProvidesPrerequisite@swlimit:
 		Prerequisite: nodnuke
-	ProvidesPrerequisite@2:
-		Prerequisite: tek
+	ProvidesPrerequisite@swtek:
+		Prerequisite: swtek
 
 swdtmpl:
 	Inherits: ^BaseBuilding
@@ -3693,8 +3695,8 @@ swdtmpl:
 	ProvidesPrerequisite@buildingname:
 	ProvidesPrerequisite@swlimit:
 		Prerequisite: nodnuke
-	ProvidesPrerequisite@2:
-		Prerequisite: tek
+	ProvidesPrerequisite@swtek:
+		Prerequisite: swtek
 
 swpalace:
 	Inherits: ^Defense
@@ -3779,7 +3781,7 @@ swpalace:
 	ProvidesPrerequisite@swlimit:
 		Prerequisite: nodnuke
 	ProvidesPrerequisite@2:
-		Prerequisite: tek
+		Prerequisite: swtek
 	ProvidesPrerequisite@buildingname:
 		Prerequisite: swpalace
 	Cargo:
@@ -4128,7 +4130,7 @@ SWOBLI:
 		Name: Hutt Obelisk
 	Buildable:
 		BuildPaletteOrder: 60
-		Prerequisites: tek, ~techlevel.high, ~mmswhutt
+		Prerequisites: swtek, ~techlevel.high, ~mmswhutt
 		Queue: Defence, RADefence
 		Description: actor-swobli.description
 	Selectable:
@@ -4296,7 +4298,7 @@ SWATWR.REPUBLIC:
 		Name: Advanced Guard Tower
 	Buildable:
 		BuildPaletteOrder: 60
-		Prerequisites: anyhq, ~techlevel.medium, tek, ~swfact, ~mmswrepublic
+		Prerequisites: anyhq, ~techlevel.medium, swtek, ~swfact, ~mmswrepublic
 		Queue: Defence, RADefence
 		Description: actor-atwr.description
 	Selectable:
@@ -4349,7 +4351,7 @@ SWATWR.EMPIRE:
 		Name: Advanced Guard Tower
 	Buildable:
 		BuildPaletteOrder: 60
-		Prerequisites: anyhq, ~techlevel.medium, tek, ~swfact, ~mmswempire
+		Prerequisites: anyhq, ~techlevel.medium, swtek, ~swfact, ~mmswempire
 		Queue: Defence, RADefence
 		Description: actor-atwr.description
 	Selectable:
@@ -4426,7 +4428,7 @@ SWSBAG.SEPARATIST:
 		Name: Sandbag Barrier
 	Buildable:
 		BuildPaletteOrder: 20
-		Prerequisites: fact, ~swfact, ~!mmswempire, ~!mmswseparatist
+		Prerequisites: fact, ~swfact, ~mmswseparatist
 		Queue: Defence, RADefence
 		Description: actor-sbag.description
 	Armor:
@@ -4450,7 +4452,7 @@ SWSBAG.Hutt:
 		Name: Sandbag Barrier
 	Buildable:
 		BuildPaletteOrder: 20
-		Prerequisites: fact, ~swfact, ~!mmswempire, ~!mmswhutt
+		Prerequisites: fact, ~swfact, ~mmswhutt
 		Queue: Defence, RADefence
 		Description: actor-sbag.description
 	Armor:
@@ -5719,7 +5721,7 @@ swjedi:
 		Name: Jedi
 	Buildable:
 		BuildPaletteOrder: 100
-		Prerequisites: tek
+		Prerequisites: swtek
 		Queue: Infantry.Rebel, Infantry.Republic
 		Description: actor-swjedi.description
 	Armament@PRIMARY: ##########
@@ -5761,7 +5763,7 @@ swsith:
 		Name: Sith
 	Buildable:
 		BuildPaletteOrder: 100
-		Prerequisites: tek
+		Prerequisites: swtek
 		Queue: Infantry.Empire, Infantry.Separatists
 		Description: actor-swsith.description
 	Armament@PRIMARY: ##########
@@ -6423,7 +6425,7 @@ swhtnk:
 	Buildable:
 		BuildDurationModifier: 50
 		BuildPaletteOrder: 60
-		Prerequisites: tek
+		Prerequisites: swtek
 		Queue: Vehicle.Empire
 		Description: actor-swhtnk.description
 	Mobile:
@@ -6491,6 +6493,7 @@ swarty:
 		Name: Mobile Artillery
 	Buildable:
 		BuildPaletteOrder: 60
+		Prerequisite: swhq
 		Queue: Vehicle.Empire
 		Description: actor-swarty.description
 	Armament:
@@ -6546,6 +6549,7 @@ swarty3:
 		Name: Wheeled Artillery
 	Buildable:
 		BuildPaletteOrder: 60
+		Prerequisites: swhq
 		Queue: Vehicle.Rebel
 		Description: actor-swarty3.description
 	Armament:
@@ -6630,7 +6634,7 @@ swltnk:
 		AddToArmyValue: true
 	Buildable:
 		BuildPaletteOrder: 20
-		Prerequisites: hpad, anyhq, ~techlevel.medium
+		Prerequisites: anyhq, ~techlevel.medium
 		Queue: Aircraft.Rebel
 		Description: actor-swltnk.description
 		BuildDurationModifier: 50
@@ -6704,7 +6708,7 @@ swheli:
 		AddToArmyValue: true
 	Buildable:
 		BuildPaletteOrder: 20
-		Prerequisites: hpad, anyhq, ~techlevel.medium
+		Prerequisites: anyhq, ~techlevel.medium
 		Queue: Aircraft.Rebel, Aircraft.Hutt
 		Description: actor-swheli.description
 		BuildDurationModifier: 50
@@ -6770,7 +6774,7 @@ swdroidheli:
 		AddToArmyValue: true
 	Buildable:
 		BuildPaletteOrder: 20
-		Prerequisites: hpad, anyhq, ~techlevel.medium
+		Prerequisites: anyhq, ~techlevel.medium
 		Queue: Aircraft.Separatist
 		Description: actor-swdroidheli.description
 		BuildDurationModifier: 50
@@ -6848,7 +6852,7 @@ swxwing:
 		AddToArmyValue: true
 	Buildable:
 		BuildPaletteOrder: 20
-		Prerequisites: hpad, anyhq, swfort, ~techlevel.medium
+		Prerequisites: anyhq, swfort
 		Queue: Aircraft.Rebel
 		Description: actor-swxwing.description
 		BuildDurationModifier: 50
@@ -6864,6 +6868,7 @@ swxwing:
 	Health:
 		HP: 25000
 	Shielded:
+		RegenAmount: 80
 	Armor:
 		Type: Medium
 	RevealsShroud:
@@ -6922,7 +6927,7 @@ swstarfighter:
 		AddToArmyValue: true
 	Buildable:
 		BuildPaletteOrder: 20
-		Prerequisites: hpad, anyhq, ~techlevel.medium
+		Prerequisites: anyhq, ~techlevel.medium
 		Queue: Aircraft.Republic
 		Description: actor-swstarfighter.description
 		BuildDurationModifier: 50
@@ -6997,7 +7002,7 @@ swstarfighterj:
 	Buildable:
 		BuildLimit: 1
 		BuildPaletteOrder: 20
-		Prerequisites: hpad, swfort, ~techlevel.medium
+		Prerequisites: swfort, ~techlevel.medium
 		Queue: Aircraft.Republic
 		Description: actor-swstarfighterj.description
 		BuildDurationModifier: 50
@@ -7074,7 +7079,7 @@ swfalc:
 	Buildable:
 		BuildLimit: 1
 		BuildPaletteOrder: 20
-		Prerequisites: hpad, anyhq, swfort, tek, ~techlevel.medium
+		Prerequisites: anyhq, swfort, swtek
 		Queue: Aircraft.Rebel
 		Description: actor-swfalc.description
 		BuildDuration: 4500
@@ -7169,7 +7174,7 @@ sworca:
 		AddToArmyValue: true
 	Buildable:
 		BuildPaletteOrder: 20
-		Prerequisites: hpad, anyhq, ~techlevel.medium
+		Prerequisites: anyhq, ~techlevel.medium
 		Queue: Aircraft.Empire
 		Description: actor-sworca.description
 		BuildDurationModifier: 50
@@ -7241,7 +7246,7 @@ swtrifighter:
 		AddToArmyValue: true
 	Buildable:
 		BuildPaletteOrder: 20
-		Prerequisites: hpad, anyhq, ~techlevel.medium
+		Prerequisites: anyhq, ~techlevel.medium
 		Queue: Aircraft.Separatist
 		Description: actor-swtrifighter.description
 		BuildDurationModifier: 50
@@ -7315,7 +7320,7 @@ swywing:
 		AddToArmyValue: true
 	Buildable:
 		BuildPaletteOrder: 20
-		Prerequisites: hpad, anyhq, tek, ~techlevel.medium
+		Prerequisites: anyhq, swtek
 		Queue: Aircraft.Rebel, Aircraft.Republic
 		Description: actor-swywing.description
 		BuildDurationModifier: 50
@@ -7755,7 +7760,7 @@ swc17player:
 		BuildDuration: 1500
 		BuildDurationModifier: 100
 		BuildPaletteOrder: 10
-		Prerequisites: tek
+		Prerequisites: swtek
 		Queue: Aircraft.Rebel
 		Description: actor-swc17player.description
 	Aircraft:
@@ -7874,7 +7879,7 @@ swstard:
 		BuildDuration: 2250
 		BuildDurationModifier: 100
 		BuildPaletteOrder: 10
-		Prerequisites: tek
+		Prerequisites: swtek
 		Queue: Aircraft.Empire
 		Description: actor-swstard.description
 	Aircraft:
@@ -8046,7 +8051,7 @@ swaclamator:
 		BuildDuration: 1500
 		BuildDurationModifier: 100
 		BuildPaletteOrder: 10
-		Prerequisites: tek
+		Prerequisites: swtek
 		Queue: Aircraft.Republic
 		Description: actor-swaclamator.description
 	Aircraft:
@@ -8280,7 +8285,7 @@ swdarty:
 		AddToArmyValue: true
 	Buildable:
 		BuildPaletteOrder: 60
-		Prerequisites: swfort, tek
+		Prerequisites: swfort, swtek
 		Queue: Vehicle.Separatist
 		Description: actor-swdarty.description
 	Mobile:
@@ -8531,7 +8536,7 @@ swjugger:
 	Buildable:
 		BuildDurationModifier: 50
 		BuildPaletteOrder: 60
-		Prerequisites: tek
+		Prerequisites: swtek
 		Queue: Vehicle.Republic
 		Description: actor-swjugger.description
 	Mobile:
@@ -8727,6 +8732,7 @@ swftnk:
 		Cost: 600
 	Buildable:
 		Queue: Vehicle.Rebel, Vehicle.Hutt
+		Prerequisites: swhq
 		Description: actor-swftnk.description
 	RenderSprites:
 		Image: swftnk
@@ -9593,7 +9599,7 @@ swjabbaparty:
 # 	Inherits: swjabbaparty
 # 	Inherits@bot: ^BotMicromanageable
 # 	Buildable:
-# 		Prerequisites: barracks, ~hardbotplayer, tek
+# 		Prerequisites: barracks, ~hardbotplayer, swtek
 # 		Queue: Vehicle, RAVehicle
 # 	Cargo:
 # 		InitialUnits: swrmbo.hutt, swrmbo.hutt, swe3, swe3, swe3, swe3, swe3, swe3, swe2, swe2
