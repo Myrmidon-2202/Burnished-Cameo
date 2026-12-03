@@ -29,6 +29,7 @@ World:
 
 ^Civ2Building:
 	Inherits: ^BaseBuilding
+	Inherits@Shape: ^2x2Shape
 	Tooltip:
 		GenericName: Structure
 	OwnerLostAction:
@@ -198,7 +199,7 @@ CIV2_DISTRICT_CAPITAL_BRONZE:
 	#LightPaletteRotator:
 	#	ExcludePalettes: WC1Player	
 	ProvidesPrerequisite@factiongdi:
-		Prerequisite: mmworms
+		Prerequisite: mmciv
 	WithSpriteBody:
 		RequiresCondition: !civ2_era_classic && !civ2_era_medieval
 
@@ -1253,8 +1254,9 @@ civ2_marines2:
 		Sequence: smallflag
 
 civ2_paratroopers:
-	Inherits: ^civ2_base_unit
+	# Inherits: ^civ2_base_unit
 	Inherits: ^JumpjetInfantry
+	Inherits@flag: ^CIV2UnitFlag
 	Inherits@EXPERIENCE: ^GainsExperienceRA2
 	Inherits@AUTOTARGET: ^AutoTargetAllAssaultMove
 	Inherits@detect: ^GenericAirDetector
@@ -1286,11 +1288,18 @@ civ2_paratroopers:
 		VoiceSet: RocketeerVoice
 	DeathSounds:
 	-WithShadow:
+	-SpawnActorOnDeath:
 	Selectable:
 		Bounds: 512, 768
 	FirepowerMultiplier@FirerateCompensation:
 		Modifier: 40
+	WithInfantryBody@Air:
+		StandSequences: stand
+		MoveSequence: stand
+		DefaultAttackSequence: stand
+		IdleSequences: stand
 	RenderSprites:
+		Image: civ2_paratroopers
 		# PlayerPalette: playerra2
 	# ReloadDelayMultiplier@upgrade:
 	# 	Modifier: 66

@@ -4,7 +4,7 @@ World:
 		InternalName: xmas
 		Game: Special
 		Side: Seasonal
-		Description: Satan Clawz\nUnleash the Doom of Christmas\n\nEvil Satan Clawz is here to destroy Christmas!\nBuild army of Elves and unleash Satan himself from\nhis House to finnish this nonsense once in for all\n\nSupport Powers: Satan Clawz
+		Description: faction-cameo-xmas.description
 	####################################################################################################
 	#		XMAS
 	####################################################################################################
@@ -34,7 +34,7 @@ Player:
 		ID: xmas
 		Label: X-Mas
 		Enabled: False
-		Description: Every killed unit has a chance to drop a Christmas Gift
+		Description: Adds the X-Mas faction to the game, and changes the crate sprite to a Christmas present.
 		DisplayOrder: 24
 		Prerequisites: xmas-setting
 	ProvidesPrerequisite@faction_satanclawz:
@@ -130,7 +130,7 @@ xmas_tree:
 	Buildable:
 		BuildPaletteOrder: 10
 		Queue: Building, RABuilding
-		Description: Enables buildings construction
+		Description: actor-xmas_tree.description
 		IconPalette: ra2
 		Prerequisites: xmas_elf_workshop, ~xmas_tree
 	Health:
@@ -228,7 +228,7 @@ xmas_elves_refinery:
 		BuildPaletteOrder: 20
 		Prerequisites: ~xmas_tree
 		Queue: Building, RABuilding
-		Description: Processes gifts into actually useful resources
+		Description: actor-xmas_elves_refinery.description
 		IconPalette: ra2
 	Building:
 		Footprint: xxx ===
@@ -307,7 +307,7 @@ xmas_elves_house:
 		BuildPaletteOrder: 30
 		Queue: Building, RABuilding
 		Prerequisites: ~xmas_tree
-		Description: Trains Elves\nProvides energy to build more units
+		Description: actor-xmas_elves_house.description
 		IconPalette: ra2
 	Building:
 		Footprint: xxx xxx ===
@@ -388,7 +388,7 @@ xmas_elf_workshop:
 	Buildable:
 		BuildPaletteOrder: 30
 		Queue: Building, RABuilding
-		Description: Unlocks advanced units
+		Description: actor-xmas_elf_workshop.description
 		Prerequisites: xmas_elves_house, ~xmas_tree
 		IconPalette: ra2
 	Building:
@@ -464,7 +464,7 @@ xmas_santas_house:
 		BuildPaletteOrder: 100
 		Prerequisites: xmas_elf_workshop, ~techlevel.high, !satanclawzhouse, ~xmas_tree
 		Queue: Building, RABuilding
-		Description: House of Satan Clawz himself.
+		Description: actor-xmas_santas_house.description
 		IconPalette: ra2
 	Building:
 		Footprint: xxxx xxxx
@@ -500,11 +500,11 @@ xmas_santas_house:
 		IconPalette: ra2
 		ChargeInterval: 7500
 		Names:
-			1: Satan Clawz
+			1: power-xmas-clawz.name
 		IncomingSpeechNotification: EnemyUnitsApproaching
 		DisplayTimerStances: Ally, Neutral, Enemy
 		Descriptions:
-			1: Summons Satan Clawz to unleash doom upon Christmas
+			1: power-xmas-clawz.description
 		SelectTargetSpeechNotification: SelectTarget
 		InsufficientPowerSpeechNotification: InsufficientPower
 		Actors: xmas_satanclawz
@@ -709,7 +709,7 @@ xmas_green_elf:
 		BuildPaletteOrder: 5
 		Prerequisites: xmas_elves_house
 		Queue: Infantry.Xmas
-		Description: Basic Combat Unit.\nEquipped with a pickaxe and a Christmas Ornament.
+		Description: actor-xmas_green_elf.description
 		BuildDuration: 150
 		BuildDurationModifier: 100
 		IconPalette: ra2
@@ -761,7 +761,7 @@ xmas_red_elf:
 		BuildPaletteOrder: 5
 		Prerequisites: xmas_elves_house
 		Queue: Infantry.Xmas
-		Description: Suicidal Unit.
+		Description: actor-xmas_red_elf.description
 		BuildDuration: 150
 		BuildDurationModifier: 100
 		IconPalette: ra2
@@ -827,7 +827,7 @@ xmas_green_elf_worker:
 	Buildable:
 		BuildPaletteOrder: 2
 		Queue: Infantry.Xmas
-		Description: Harvester.
+		Description: actor-xmas_green_elf_worker.description
 		BuildDuration: 100
 		BuildDurationModifier: 100
 		IconPalette: ra2
@@ -880,7 +880,7 @@ xmas_satanclawz:
 		Queue: satanclawz.Xmas
 		BuildPaletteOrder: 80
 		Prerequisites: ~disabled
-		Description: N/A
+		Description: actor-xmas_satanclawz.description
 		BuildDuration: 1
 		BuildDurationModifier: 100
 	Parachutable:
@@ -922,7 +922,7 @@ xmas_satangoblin:
 	Buildable:
 		BuildPaletteOrder: 1
 		Queue: Infantry.Xmas
-		Description: Light infantry equipped with gun
+		Description: actor-xmas_satangoblin.description
 	Mobile:
 		Speed: 90
 	Health:
@@ -1036,7 +1036,7 @@ xmas_reindeer_green:
 		Prerequisites: xmas_elf_workshop
 		BuildDuration: 225
 		BuildDurationModifier: 100
-		Description: Reindeer with Green Elf.\nThrows Andorments.
+		Description: actor-xmas_reindeer_green.description
 		IconPalette: ra2
 		Icon: icon_green
 	Power:
@@ -1059,7 +1059,7 @@ xmas_reindeer_red:
 		Prerequisites: xmas_elf_workshop
 		BuildDuration: 200
 		BuildDurationModifier: 100
-		Description: Reindeer with Red Elf.\nQuick Suicide Unit.
+		Description: actor-xmas_reindeer_red.description
 		IconPalette: ra2
 		Icon: icon_red
 	Power:
@@ -1085,7 +1085,7 @@ xmas_satan_clawz_ride:
 		Prerequisites: xmas_satanclawz
 		BuildDuration: 500
 		BuildDurationModifier: 100
-		Description: Fly high up in the skies to deliver explosively good gifts to naughty kids.
+		Description: actor-xmas_satan_clawz_ride.description
 		IconPalette: ra2
 		BuildLimit: 1
 	Valued:
@@ -1219,7 +1219,7 @@ xmas_artillery:
 		BuildPaletteOrder: 50
 		Prerequisites: xmas_elf_workshop, ~techlevel.medium
 		Queue: Infantry.Xmas
-		Description: Long Range Artillery\n  Weak vs Infantry, Aircraft
+		Description: actor-xmas_artillery.description
 		IconPalette: ra2
 		BuildDuration: 600
 		BuildDurationModifier: 100
@@ -1272,7 +1272,7 @@ xmas_rocket_sledge:
 		BuildPaletteOrder: 60
 		Prerequisites: xmas_elf_workshop, ~techlevel.medium
 		Queue: Infantry.Xmas
-		Description: Fast vehicle armed with Ice Spikes\n\n  Strong vs Infantry, Air\n  Weak vs Tanks
+		Description: actor-xmas_rocket_sledge.description
 		IconPalette: ra2
 	Mobile:
 		Locomotor: wheeled
@@ -1329,7 +1329,7 @@ xmas_main_battle_sledge:
 		BuildPaletteOrder: 30
 		Prerequisites: xmas_elf_workshop, ~techlevel.medium
 		Queue: Infantry.Xmas
-		Description: Quick vehicle with snowball cannon\n\n  Strong vs Vehicles, Tanks\n  Weak vs Infantry, Aircraft
+		Description: actor-xmas_main_battle_sledge.description
 		IconPalette: ra2
 	Mobile:
 		Locomotor: wheeled
@@ -1389,7 +1389,7 @@ xmas_snowman_snowball:
 		Prerequisites: xmas_elves_house, ~techlevel.low, ~xmas_tree
 		Queue: Defence, RADefence
 		BuildDurationModifier: 40
-		Description: Anti-Ground Short-Ranged Base Defense.\nStarts melting when power is low\n\n  Strong vs Infantry, Vehicles\n  Weak vs Tanks, Air
+		Description: actor-xmas_snowman_snowball.description
 		IconPalette: ra2
 	Selectable:
 		Bounds: 1024, 1024
@@ -1451,7 +1451,7 @@ xmas_snowman_cannon:
 		Prerequisites: xmas_elf_workshop, ~techlevel.medium, ~xmas_tree
 		Queue: Defence, RADefence
 		BuildDurationModifier: 50
-		Description: Long Range Anti-Ground Defense with high area of effect.\nStarts melting when power is low\nDetector\n\n  Strong vs Vehicles, Tanks\n  Weak vs Air
+		Description: actor-xmas_snowman_cannon.description
 		IconPalette: ra2
 	Selectable:
 		Bounds: 1024, 1024
@@ -1517,7 +1517,7 @@ xmas_snowman_elite:
 		Prerequisites: xmas_elf_workshop, ~techlevel.medium, ~xmas_tree
 		Queue: Defence, RADefence
 		BuildDurationModifier: 40
-		Description: Anti-Air and Infantry Defense.\nStarts melting when power is low\nDetector\n\n  Strong vs Infantry, Vehicles, Air\n  Weak vs Tanks
+		Description: actor-xmas_snowman_elite.description
 		IconPalette: ra2
 	Selectable:
 		Bounds: 1024, 1024

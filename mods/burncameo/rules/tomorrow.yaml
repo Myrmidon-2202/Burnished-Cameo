@@ -8235,6 +8235,30 @@ dtreconboat:
 	RenderSprites:
 		Image: dtreconboat
 
+dtreconboat.australia:
+	Inherits: dtreconboat
+	Buildable:
+		Prerequisites: dtsyrd.dtaustralia
+		Queue: Naval.Dtaustralia
+	RenderSprites:
+		Image: dtreconboat
+
+dtreconboat.ethiopia:
+	Inherits: dtreconboat
+	Buildable:
+		Prerequisites: dtsyrd.dtethiopia
+		Queue: Naval.Dtethiopia
+	RenderSprites:
+		Image: dtreconboat
+
+dtreconboat.answer:
+	Inherits: dtreconboat
+	Buildable:
+		Prerequisites: dtsyrd.answer
+		Queue: Naval.Answer
+	RenderSprites:
+		Image: dtreconboat
+
 dtswarmhost:
 	Inherits: ^BoatUnit
 	Inherits@Template: ^ScoutShipTemplate
@@ -8247,7 +8271,7 @@ dtswarmhost:
 	Valued:
 		Cost: 700
 	Tooltip:
-		Name: Spit
+		Name: Swarm Host
 	UpdatesPlayerStatistics:
 		AddToArmyValue: true
 	Buildable:
@@ -8265,7 +8289,7 @@ dtswarmhost:
 	Armor:
 		Type: Light
 	Armament:
-		Weapon: BikeRockets
+		Weapon: Spit
 		LocalOffset: -128, -170, 170, -128, 170, 170
 		LocalYaw: 100, -100
 		MuzzleSequence: muzzle
@@ -8287,8 +8311,8 @@ dtsub:
 		AddToArmyValue: true
 	Buildable:
 		BuildPaletteOrder: 20
-		Prerequisites: raspen
-		Queue: dtsyrd.dtargentina
+		Prerequisites: dtsyrd.dtargentina
+		Queue: Naval.Dtargentina
 		Description: actor-ss.description
 	Mobile:
 		Speed: 75
@@ -8387,7 +8411,7 @@ dtcarrier:
 	Buildable:
 		BuildPaletteOrder: 30
 		Prerequisites: atek.answer
-		Queue: Naval.Answer
+		Queue: Naval.Answer, Naval.Dtusa, Naval.Dtjapan
 		Description: actor-japancarrier.description
 	RenderSprites:
 		Image: gdicarrier

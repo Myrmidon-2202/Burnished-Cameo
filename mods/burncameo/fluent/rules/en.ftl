@@ -5447,7 +5447,7 @@ actor-wc_o_necrolyte =
       Casts Unholy Armor.
 
 actor-wc_n_spider =
-   .description = May cause heart attack to Arachnophobes.
+   .description = May cause heart attacks to Arachnophobes.
       Faster but more vulnerable than the Scorpion.
 
 actor-wc_o_skeleton_single =
@@ -10898,6 +10898,412 @@ actor-halloween_upgrademana =
 actor-powergraveyard =
    .description = Additional graves boost the unit cap (Power).
 
+actor-player =
+   .description = Every killed unit has Love.
+
+actor-valentine_base =
+   .description = Enables buildings construction.
+
+actor-valentines_mcv =
+   .description = Deploys into another Valentine Base.
+      Unarmed.
+
+actor-valentine_chocolate_refinery =
+   .description = Processes resources into raw love.
+
+actor-valentine_power =
+   .description = Provides the power of love to your base.
+
+actor-valentine_ladies_house =
+   .description = Trains the legions of love.
+
+actor-valentine_church_workshop =
+   .description = Unlocks advanced units.
+
+actor-valentine_airfield =
+   .description = Produces and reloads aircraft.
+
+actor-valentine_cupido_house =
+   .description = House of Cupido himself.
+
+actor-valentines_sc2kmarina =
+   .description = Produces, and.
+      repairs boats.
+
+actor-valentines_netflix_n_chill =
+   .description = Provides passive income.
+
+actor-valentines_silo =
+   .description = Provides lots of storage.
+
+actor-val_pbox =
+   .description = Very durable anti-Ground building.
+      Detector.
+
+actor-val_agun =
+   .description = Powerful Anti Air Defender!
+      Detector.
+
+actor-valentine_tower_ballista =
+   .description = All-purpose defensive structure.
+      Strong vs Aircraft, Infantry.
+      Weak vs Tanks.
+
+actor-valentine_tower_double =
+   .description = Powerful Ground Defense.
+      Strong vs everything.
+
+actor-valentine_e7 =
+   .description = Elite waifu maid infantry.
+      Armed with.
+      dual pistols and C4.
+      Can detect cloaked units.
+      Maximum 1 can be trained.
+      Strong vs Infantry, Buildings.
+      Weak vs Vehicles, Aircraft.
+      Special Ability: Destroy Building with C4.
+
+actor-valentine_ra2tany =
+   .description = Elite amphibious waifu commando infantry.
+      Can plant timed bombs on vehicles.
+      Can demolish buildings with C4.
+      Maximum 1 can be trained.
+      Strong vs Infantry, Buildings, Vehicles.
+      Weak vs Aircraft.
+
+actor-valentine_chlotus =
+   .description = Elite waifu.
+      Can take control of buildings.
+      Can disable vehicles.
+
+actor-valentine_glworker =
+   .description = Resource collector.
+      Can repair buildings.
+      Can deploy to neutralize mines and traps.
+
+actor-lovebaby =
+   .description = Angel that shoots love arrows to her enemy.
+
+actor-lovebaby2 =
+   .description = Angel that shoots long range rockets to her enemy.
+
+actor-loveballista =
+   .description = Mobile rapid fire love arrow ballista.
+
+actor-valovecraft =
+   .description = Aircraft that shoots powerful love arrows.
+
+actor-loveletter =
+   .description = Letter from a loved one.
+      What might be in it?
+      Better open it fast!
+
+actor-giantcupido =
+   .description = Cupid himself.
+      Don't mess with this one!
+
+actor-cute_kirov =
+   .description = From Russia with love!
+
+actor-lovealienmob =
+   .description = Some would argue that to be a furry,
+      you must think and talk like one.
+      Even if you go to conventions, wear a fursuit,
+      draw the art, writes the stories etc but don't talk.
+      using furry lingo, you're not a furry.
+
+actor-svsgreen =
+   .description = A woman (also affectionately called a bitch).
+      who challenges the dominance of a man.
+      by utilizing verbal abuse and controlling social situations.
+      usually controlled by the men.
+
+actor-mod4tnkgirl =
+   .description = Big and slow tank girl, with anti-air capability.
+      Can crush concrete walls.
+      Strong vs Vehicles, Infantry, Aircraft.
+      Weak vs Nothing.
+
+actor-valentine_mod4tnkgirl =
+   .description = Mammoth Tank Girl fights "the Patriarchy".
+      and those that body-shame sexy tanks like her.
+
+actor-valentines_teletubby_po =
+   .description = Baby gorilla, which because of their small and morbidly obese build,
+      became perfect subjects for a top secret experiment.
+      dubbed, "teletubbies".
+      Their stomachs were removed.
+      and replaced with a crude malfunctioning television set,
+      which recieved its signals from a implanted attenna.
+      on the top of its head.
+
+actor-valentines_white_knight =
+   .description = A person with low self esteem who combats this.
+      with a unwavering need to aid others (mostly womenfolk).
+      who may or may not need it.
+
+actor-valentines_giga_chad =
+   .description = Jeezus cwrist!
+
+actor-valentines_dd =
+   .description = Destroys the hearts of those in love.
+
+actor-valentines_ca =
+   .description = Fires Hearts and Poison Pills at the same time.
+
+actor-valentines_pt =
+   .description = Fires a powerful lovelaser.
+
+actor-valentines_lst =
+   .description = Valentines Transport.
+
+actor-valentines_swan =
+   .description = Swan filled with explosives.
+
+power-valentine-cupid =
+   .description = Summons Cupido to break Hearts.
+   .name = Cupido
+
+actor-valentine_base =
+   .description = Enables buildings construction.
+
+actor-valentines_mcv =
+   .description = Deploys into another Valentine Base.
+      Unarmed.
+
+actor-valentine_chocolate_refinery =
+   .description = Processes resources into raw love.
+
+actor-valentine_power =
+   .description = Provides the power of love to your base.
+
+actor-valentine_ladies_house =
+   .description = Trains the legions of love.
+
+actor-valentine_church_workshop =
+   .description = Unlocks advanced units.
+
+actor-valentine_airfield =
+   .description = Produces and reloads aircraft.
+
+actor-valentine_cupido_house =
+   .description = House of Cupido himself.
+
+actor-valentines_sc2kmarina =
+   .description = Produces, and.
+      repairs boats.
+
+actor-valentines_netflix_n_chill =
+   .description = Provides passive income.
+
+actor-valentines_silo =
+   .description = Provides lots of storage.
+
+actor-val_pbox =
+   .description = Very durable anti-Ground building.
+      Detector.
+
+actor-val_agun =
+   .description = Powerful Anti Air Defender!
+      Detector.
+
+actor-valentine_tower_ballista =
+   .description = All-purpose defensive structure.
+      Strong vs Aircraft, Infantry.
+      Weak vs Tanks.
+
+actor-valentine_tower_double =
+   .description = Powerful Ground Defense.
+      Strong vs everything.
+
+actor-valentine_e7 =
+   .description = Elite waifu maid infantry.
+      Armed with.
+      dual pistols and C4.
+      Can detect cloaked units.
+      Maximum 1 can be trained.
+      Strong vs Infantry, Buildings.
+      Weak vs Vehicles, Aircraft.
+      Special Ability: Destroy Building with C4.
+
+actor-valentine_ra2tany =
+   .description = Elite amphibious waifu commando infantry.
+      Can plant timed bombs on vehicles.
+      Can demolish buildings with C4.
+      Maximum 1 can be trained.
+      Strong vs Infantry, Buildings, Vehicles.
+      Weak vs Aircraft.
+
+actor-valentine_chlotus =
+   .description = Elite waifu.
+      Can take control of buildings.
+      Can disable vehicles.
+
+actor-valentine_glworker =
+   .description = Resource collector.
+      Can repair buildings.
+      Can deploy to neutralize mines and traps.
+
+actor-lovebaby =
+   .description = Angel that shoots love arrows to her enemy.
+
+actor-lovebaby2 =
+   .description = Angel that shoots long range rockets to her enemy.
+
+actor-loveballista =
+   .description = Mobile rapid fire love arrow ballista.
+
+actor-valovecraft =
+   .description = Aircraft that shoots powerful love arrows.
+
+actor-loveletter =
+   .description = Letter from a loved one.
+      What might be in it?
+      Better open it fast!
+
+actor-giantcupido =
+   .description = Cupid himself.
+      Don't mess with this one!
+
+actor-cute_kirov =
+   .description = From Russia with love!
+
+actor-lovealienmob =
+   .description = Some would argue that to be a furry,
+      you must think and talk like one.
+      Even if you go to conventions, wear a fursuit,
+      draw the art, writes the stories etc but don't talk.
+      using furry lingo, you're not a furry.
+
+actor-svsgreen =
+   .description = A woman (also affectionately called a bitch).
+      who challenges the dominance of a man.
+      by utilizing verbal abuse and controlling social situations.
+      usually controlled by the men.
+
+actor-mod4tnkgirl =
+   .description = Big and slow tank girl, with anti-air capability.
+      Can crush concrete walls.
+      Strong vs Vehicles, Infantry, Aircraft.
+      Weak vs Nothing.
+
+actor-valentine_mod4tnkgirl =
+   .description = Mammoth Tank Girl fights "the Patriarchy".
+      and those that body-shame sexy tanks like her.
+
+actor-valentines_teletubby_po =
+   .description = Baby gorilla, which because of their small and morbidly obese build,
+      became perfect subjects for a top secret experiment.
+      dubbed, "teletubbies".
+      Their stomachs were removed.
+      and replaced with a crude malfunctioning television set,
+      which recieved its signals from a implanted attenna.
+      on the top of its head.
+
+actor-valentines_white_knight =
+   .description = A person with low self esteem who combats this.
+      with a unwavering need to aid others.
+      who may or may not need it.
+
+actor-valentines_giga_chad =
+   .description = Jeezus cwrist!
+
+actor-valentines_dd =
+   .description = Destroys the hearts of those in love.
+
+actor-valentines_ca =
+   .description = Fires Hearts and Poison Pills at the same time.
+
+actor-valentines_pt =
+   .description = Fires a powerful lovelaser.
+
+actor-valentines_lst =
+   .description = Valentines Transport.
+
+actor-valentines_swan =
+   .description = Swan filled with explosives.
+
+actor-xmas_tree =
+   .description = Enables buildings construction.
+
+actor-xmas_elves_refinery =
+   .description = Processes gifts into actually useful resources.
+
+actor-xmas_elves_house =
+   .description = Trains Elves.
+      Provides energy to build more units.
+
+actor-xmas_elf_workshop =
+   .description = Unlocks advanced units.
+
+actor-xmas_santas_house =
+   .description = House of Satan Clawz himself.
+
+actor-xmas_green_elf =
+   .description = Basic Combat Unit.
+      Equipped with a pickaxe and a Christmas Ornament.
+
+actor-xmas_red_elf =
+   .description = Suicidal Unit.
+
+actor-xmas_green_elf_worker =
+   .description = Harvester.
+
+actor-xmas_satanclawz =
+   .description = N/A.
+
+actor-xmas_satangoblin =
+   .description = Light infantry equipped with gun.
+
+actor-xmas_reindeer_green =
+   .description = Reindeer with Green Elf.
+      Throws Andorments.
+
+actor-xmas_reindeer_red =
+   .description = Reindeer with Red Elf.
+      Quick Suicide Unit.
+
+actor-xmas_satan_clawz_ride =
+   .description = Fly high up in the skies to deliver explosively good gifts to naughty kids.
+
+actor-xmas_artillery =
+   .description = Long Range Artillery.
+      Weak vs Infantry, Aircraft.
+
+actor-xmas_rocket_sledge =
+   .description = Fast vehicle armed with Ice Spikes.
+      Strong vs Infantry, Air.
+      Weak vs Tanks.
+
+actor-xmas_main_battle_sledge =
+   .description = Quick vehicle with snowball cannon.
+      Strong vs Vehicles, Tanks.
+      Weak vs Infantry, Aircraft.
+
+actor-xmas_snowman_snowball =
+   .description = Anti-Ground Short-Ranged Base Defense.
+      Starts melting when power is low.
+      Strong vs Infantry, Vehicles.
+      Weak vs Tanks, Air.
+
+actor-xmas_snowman_cannon =
+   .description = Long Range Anti-Ground Defense with high area of effect.
+      Starts melting when power is low.
+      Detector.
+      Strong vs Vehicles, Tanks.
+      Weak vs Air.
+
+actor-xmas_snowman_elite =
+   .description = Anti-Air and Infantry Defense.
+      Starts melting when power is low.
+      Detector.
+      Strong vs Infantry, Vehicles, Air.
+      Weak vs Tanks.
+
+power-xmas-clawz =
+   .description = Summons Satan Claez to ruin Christmas!
+   .name = Satan Clawz
+
 actor-astro_conyard =
    .description = Earth HQ unit.
     Constructs buildings.
@@ -11724,7 +12130,7 @@ faction-starwars-rebel =
    .description = Rebel Alliance from Star Wars
        The tenacious Rebel Alliance from Star Wars, based on CnC Meets Star Wars.
        Possess a force consisting of light infantry and heavy vehicle units.
-       upport powers: Mercenary Airstrike, Atomic Bomb, Force Shield
+       Support powers: Mercenary Airstrike, Atomic Bomb, Force Shield
 
 faction-starwars-republic =
    .name = Republic
@@ -11738,14 +12144,14 @@ faction-starwars-separatist =
    .description = Seperatists from Star Wars
        The rote Seperatists from Star Wars, based on CnC Meets Star Wars.
        Possess a force consisting of cheap light infantry and heavy vehicle units.
-       upport powers: Mercenary Airstrike, Atomic Bomb, Force Shield
+       Support powers: Mercenary Airstrike, Atomic Bomb, Force Shield
 
 faction-starwars-hutt =
    .name = Hutt Clans
    .description = Hutt Clan from Star Wars
        The scheming Hutt clans from Star Wars, based on CnC Meets Star Wars.
        Possess a force consisting of cheap Mercenary infantry and heavy vehicle units.
-       upport powers: Mercenary Airstrike, Atomic Bomb, Force Shield
+       Support powers: Mercenary Airstrike, Atomic Bomb, Force Shield
 
 faction-starwars-random =
    .name = Any
@@ -12042,7 +12448,7 @@ faction-cameo-infected =
        NOTE: Best played by the AI.
        Your average zombie horde that escaped from a biolab.
        The player starts with a group of zombies, and a protective biolab.
-       All the zombies my be destroyed defeat the zombie player.
+       All the zombies my be destroyed defeat the zombie player.s
        This faction has no economy, no buildings.
 
 faction-cameo-halloween =
@@ -12051,6 +12457,22 @@ faction-cameo-halloween =
        NOTE: Best played by the AI.
        Skeletons, Monsters and other spooky critters are at your command.
        Possess a series of unconventional and varied units.
+
+faction-cameo-valentine =
+   .name = Valentines
+   .description = Valentines from Cameo
+       NOTE: Best played by the AI.
+      Spread the love this time of year, it's a universal language after all.
+      Cupid sees its lacking on these myriad battlefields, and has chosen to use the other universal lanaguage of force to spread it.
+      Have fun, make friends, enthusiastically!
+
+faction-cameo-xmas =
+   .name = Xmas
+   .description = Xmas from Cameo
+       NOTE: Best played by the AI.
+      There too much happiness this time of year, and Satan Clawz seeks to correct that.
+      Command an eclectic mixture of reindeer, elves and Satan Clawz himself!
+      Have an (non)merry christmas!
 
 faction-legobattles-king =
    .name = King

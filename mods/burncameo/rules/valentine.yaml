@@ -4,7 +4,7 @@ World:
 		InternalName: valentine
 		Game: Special
 		Side: Seasonal
-		Description: Spread the Love this time of year, it's a universal language after all. Cupid see's its lacking on these myriad battlefields, and has chosen to use the other universal lanaguage of force to spread it. Have fun.
+		Description: faction-cameo-valentine.description
 	####################################################################################################
 	#		Valentines
 	####################################################################################################
@@ -74,7 +74,7 @@ Player:
 		ID: valentine
 		Label: Valentines Day
 		Enabled: False
-		Description: Every killed unit has Love
+		Description: actor-player.description
 		DisplayOrder: 24
 		Prerequisites: valentine-setting
 	ProvidesPrerequisite@faction_valentine:
@@ -133,7 +133,7 @@ valentine_base:
 	Buildable:
 		BuildPaletteOrder: 10
 		Queue: Building, RABuilding
-		Description: Enables buildings construction
+		Description: actor-valentine_base.description
 		Prerequisites: valentine_church_workshop, ~valentine_base
 	Health:
 		HP: 250000
@@ -244,7 +244,7 @@ valentines_mcv:
 		Prerequisites: valentine_church_workshop, ~techlevel.medium
 		BuildDuration: 750
 		BuildDurationModifier: 100
-		Description: Deploys into another Valentine Base.\n  Unarmed
+		Description: actor-valentines_mcv.description
 	Selectable:
 		DecorationBounds: 1536, 1536
 	Mobile:
@@ -295,7 +295,7 @@ valentine_chocolate_refinery:
 		BuildPaletteOrder: 20
 		Queue: Building, RABuilding
 		Prerequisites: ~valentine_base
-		Description: Processes resources into raw love.
+		Description: actor-valentine_chocolate_refinery.description
 	Building:
 		Footprint: xxx ===
 		Dimensions: 3,2
@@ -383,7 +383,7 @@ valentine_power:
 		BuildPaletteOrder: 30
 		Queue: Building, RABuilding
 		Prerequisites: ~valentine_base
-		Description: Provides the power of love to your base.
+		Description: actor-valentine_power.description
 	Building:
 		Footprint: === xxx ===
 		Dimensions: 3,3
@@ -423,7 +423,7 @@ valentine_ladies_house:
 		BuildPaletteOrder: 30
 		Prerequisites: ~valentine_base
 		Queue: Building, RABuilding
-		Description: Trains the legions of love.
+		Description: actor-valentine_ladies_house.description
 	Building:
 		Footprint: =x= xxx ===
 		Dimensions: 3,3
@@ -491,7 +491,7 @@ valentine_church_workshop:
 	Buildable:
 		BuildPaletteOrder: 30
 		Queue: Building, RABuilding
-		Description: Unlocks advanced units
+		Description: actor-valentine_church_workshop.description
 		Prerequisites: valentine_airfield, ~valentine_base
 	Building:
 		Footprint: === xxx ===
@@ -565,7 +565,7 @@ valentine_airfield:
 		BuildDuration: 1000
 		BuildDurationModifier: 100
 		Prerequisites: valentine_chocolate_refinery, ~valentine_base
-		Description: Produces and reloads aircraft
+		Description: actor-valentine_airfield.description
 	Valued:
 		Cost: 2000
 	Tooltip:
@@ -642,7 +642,7 @@ valentine_cupido_house:
 		BuildPaletteOrder: 100
 		Prerequisites: valentine_church_workshop, ~techlevel.high, !satanclawzhouse, ~valentine_base
 		Queue: Building, RABuilding
-		Description: House of Cupido himself.
+		Description: actor-valentine_cupido_house.description
 		IconPalette: ra2
 		BuildLimit: 1
 		BuildDuration: 1500
@@ -679,11 +679,11 @@ valentine_cupido_house:
 		IconPalette: ra2
 		ChargeInterval: 6000
 		Names:
-			1: Cupido
+			1: power-valentine-cupid.name
 		IncomingSpeechNotification: EnemyUnitsApproaching
 		DisplayTimerStances: Ally, Neutral, Enemy
 		Descriptions:
-			1: Summons Cupido to break Hearts
+			1: power-valentine-cupid.description
 		SelectTargetSpeechNotification: SelectTarget
 		InsufficientPowerSpeechNotification: InsufficientPower
 		Actors: giantcupido
@@ -750,7 +750,7 @@ valentines_sc2kmarina:
 		BuildPaletteOrder: 57
 		Prerequisites: ~valentine_base
 		Queue: Building, RABuilding
-		Description: Produces, and\nrepairs boats
+		Description: actor-valentines_sc2kmarina.description
 	Building:
 		Footprint: =+= +++ =+=
 		Dimensions: 3,3
@@ -840,7 +840,7 @@ valentines_netflix_n_chill:
 		BuildPaletteOrder: 110
 		Queue: Defence, RADefence
 		Prerequisites: ~valentine_base
-		Description: Provides passive income
+		Description: actor-valentines_netflix_n_chill.description
 		BuildDuration: 1000
 		BuildDurationModifier: 100
 	Building:
@@ -979,7 +979,7 @@ valentines_silo:
 		BuildPaletteOrder: 110
 		Queue: Defence, RADefence
 		Prerequisites: ~valentine_base
-		Description: Provides lots of storage
+		Description: actor-valentines_silo.description
 		BuildDurationModifier: 100
 	Building:
 		Footprint: =x= xxx ===
@@ -1016,7 +1016,7 @@ VAL_PBOX:
 		Queue: Defence, RADefence
 		BuildDuration: 500
 		BuildDurationModifier: 100
-		Description: Very durable anti-Ground building\nDetector
+		Description: actor-val_pbox.description
 	Building:
 		Footprint: x
 		Dimensions: 1,1
@@ -1067,7 +1067,7 @@ VAL_AGUN:
 		Queue: Defence, RADefence
 		BuildDuration: 750
 		BuildDurationModifier: 100
-		Description: Powerful Anti Air Defender!\nDetector
+		Description: actor-val_agun.description
 	Building:
 		Footprint: x
 		Dimensions: 1,1
@@ -1117,7 +1117,7 @@ valentine_tower_ballista:
 		BuildPaletteOrder: 50
 		Prerequisites: valentine_chocolate_refinery, ~techlevel.medium, ~valentine_base
 		Queue: Defence, RADefence
-		Description: All-purpose defensive structure.\n  Strong vs Aircraft, Infantry\n  Weak vs Tanks
+		Description: actor-valentine_tower_ballista.description
 		BuildDuration: 1000
 		BuildDurationModifier: 100
 	RequiresBuildableArea:
@@ -1170,7 +1170,7 @@ valentine_tower_double:
 		BuildPaletteOrder: 50
 		Prerequisites: valentine_airfield, ~techlevel.medium, ~valentine_base
 		Queue: Defence, RADefence
-		Description: Powerful Ground Defense.\n Strong vs everything.
+		Description: actor-valentine_tower_double.description
 		BuildDuration: 1250
 		BuildDurationModifier: 100
 	RequiresBuildableArea:
@@ -1216,7 +1216,7 @@ valentine_e7:
 		BuildLimit: 1
 		BuildDuration: 500
 		BuildDurationModifier: 100
-		Description: Elite waifu maid infantry. Armed with\ndual pistols and C4.\nCan detect cloaked units.\nMaximum 1 can be trained.\n  Strong vs Infantry, Buildings\n  Weak vs Vehicles, Aircraft\n  Special Ability: Destroy Building with C4
+		Description: actor-valentine_e7.description
 	Valued:
 		Cost: 1000
 	AutoTarget:
@@ -1251,7 +1251,7 @@ valentine_ra2tany:
 		BuildLimit: 1
 		BuildDuration: 1000
 		BuildDurationModifier: 100
-		Description: Elite amphibious waifu commando infantry.\nCan plant timed bombs on vehicles\nCan demolish buildings with C4\nMaximum 1 can be trained\n Strong vs Infantry, Buildings, Vehicles\n Weak vs Aircraft
+		Description: actor-valentine_ra2tany.description
 	Valued:
 		Cost: 2000
 	AutoTarget:
@@ -1300,7 +1300,7 @@ valentine_chlotus:
 		BuildDurationModifier: 100
 		Prerequisites: valentine_church_workshop, ~techlevel.high
 		Queue: Infantry.Valentine
-		Description: Elite waifu.\n Can take control of buildings\n Can disable vehicles
+		Description: actor-valentine_chlotus.description
 	Power:
 		Amount: -50
 	FireWarheadsOnDeath:
@@ -1315,7 +1315,7 @@ valentine_glworker:
 		BuildPaletteOrder: 10
 		Prerequisites: valentine_chocolate_refinery
 		Queue: Infantry.Valentine
-		Description: Resource collector.\nCan repair buildings\nCan deploy to neutralize mines and traps
+		Description: actor-valentine_glworker.description
 	RenderSprites:
 		Image: yrslav
 	GainsExperience:
@@ -1408,7 +1408,7 @@ lovebaby:
 		Queue: Infantry.Valentine
 		BuildDuration: 250
 		BuildDurationModifier: 100
-		Description: Angel that shoots love arrows to her enemy.
+		Description: actor-lovebaby.description
 	Mobile:
 		Speed: 125
 		Locomotor: hover
@@ -1460,7 +1460,7 @@ lovebaby2:
 		Queue: Infantry.Valentine
 		BuildDuration: 125
 		BuildDurationModifier: 100
-		Description: Angel that shoots long range rockets to her enemy.
+		Description: actor-lovebaby2.description
 	Mobile:
 		Speed: 100
 		Locomotor: hover
@@ -1508,7 +1508,7 @@ loveballista:
 		Queue: Vehicle.Valentine
 		BuildDuration: 125
 		BuildDurationModifier: 100
-		Description: Mobile rapid fire love arrow ballista.
+		Description: actor-loveballista.description
 	Mobile:
 		TurnSpeed: 48
 		Speed: 125
@@ -1561,7 +1561,7 @@ valovecraft:
 		BuildDuration: 500
 		BuildDurationModifier: 100
 		Prerequisites: valentine_airfield, ~techlevel.high
-		Description: Aircraft that shoots powerful love arrows.
+		Description: actor-valovecraft.description
 	Valued:
 		Cost: 1500
 	Tooltip:
@@ -1694,7 +1694,7 @@ loveletter:
 		BuildDurationModifier: 100
 		BuildDuration: 750
 		Prerequisites: valentine_airfield, ~techlevel.high
-		Description: Letter from a loved one.\nWhat might be in it?\nBetter open it fast!
+		Description: actor-loveletter.description
 	Tooltip:
 		Name: Love Letter
 	SpawnActorOnDeath:
@@ -1736,7 +1736,7 @@ giantcupido:
 		Queue: Vehicle.Valentine
 		BuildPaletteOrder: 50
 		Prerequisites: valentine_airfield, ~techlevel.high
-		Description: Cupid himself. Don't mess with this one!
+		Description: actor-giantcupido.description
 		BuildDuration: 3000
 		BuildDurationModifier: 100
 		BuildLimit: 1
@@ -1899,7 +1899,7 @@ cute_kirov:
 		Queue: Aircraft.Valentine
 		BuildPaletteOrder: 50
 		Prerequisites: valentine_airfield
-		Description: From Russia with love!
+		Description: actor-cute_kirov.description
 		BuildDuration: 4500
 		BuildDurationModifier: 100
 		BuildLimit: 1
@@ -1945,7 +1945,7 @@ lovealienmob:
 	Buildable:
 		BuildPaletteOrder: 30
 		Queue: Infantry.Valentine
-		Description: Some would argue that to be a furry, \nyou must think and talk like one. \nEven if you go to conventions, wear a fursuit, \ndraw the art, writes the stories etc but don't talk \nusing furry lingo, you're not a furry.
+		Description: actor-lovealienmob.description
 		Prerequisites: valentine_airfield, ~techlevel.medium
 		BuildDuration: 750
 		BuildDurationModifier: 100
@@ -2124,7 +2124,7 @@ svsgreen:
 	Buildable:
 		BuildPaletteOrder: 60
 		Queue: Vehicle.Valentine
-		Description: A woman (also affectionately called a bitch) \nwho challenges the dominance of a man \nby utilizing verbal abuse and controlling social situations \nusually controlled by the men.
+		Description: actor-svsgreen.description
 		BuildDuration: 750
 		BuildLimit: 1
 	Mobile:
@@ -2214,7 +2214,7 @@ mod4tnkgirl:
 		Queue: Vehicle.Valentine
 		BuildPaletteOrder: 180
 		Prerequisites: ~mod4tnkgirl
-		Description: Big and slow tank girl, with anti-air capability.\nCan crush concrete walls.\n  Strong vs Vehicles, Infantry, Aircraft\n  Weak vs Nothing
+		Description: actor-mod4tnkgirl.description
 	Valued:
 		Cost: 5000
 	Tooltip:
@@ -2284,7 +2284,7 @@ valentine_mod4tnkgirl:
 		Queue: Vehicle.Valentine
 		BuildPaletteOrder: 180
 		Prerequisites: valentine_church_workshop, ~techlevel.high
-		Description: Mammoth Tank Girl fights "the Patriarchy" \nand those that body-shame sexy tanks like her
+		Description: actor-valentine_mod4tnkgirl.description
 		BuildDuration: 1500
 		BuildDurationModifier: 100
 		BuildLimit: 1
@@ -2328,7 +2328,7 @@ valentines_teletubby_po:
 		Prerequisites:
 		Queue: Vehicle.Valentine
 		BuildPaletteOrder: 200
-		Description: Baby gorilla, which because of their small and morbidly obese build, \nbecame perfect subjects for a top secret experiment \ndubbed, "teletubbies". Their stomachs were removed \nand replaced with a crude malfunctioning television set, \nwhich recieved its signals from a implanted attenna \non the top of its head.
+		Description: actor-valentines_teletubby_po.description
 		BuildLimit: 1
 		BuildDuration: 3000
 		BuildDurationModifier: 100
@@ -2401,7 +2401,7 @@ valentines_white_knight:
 		BuildPaletteOrder: 10
 		Prerequisites: valentine_church_workshop, ~techlevel.high
 		Queue: Infantry.Valentine, Vehicle, RAVehicle
-		Description: A person with low self esteem who combats this \nwith a unwavering need to aid others \nwho may or may not need it
+		Description: actor-valentines_white_knight.description
 		BuildLimit: 1
 		BuildDuration: 250
 		BuildDurationModifier: 100
@@ -2452,7 +2452,7 @@ valentines_giga_chad:
 		BuildPaletteOrder: 10
 		Prerequisites: valentine_church_workshop, ~techlevel.high
 		Queue: Infantry.Valentine
-		Description: Jeezus cwrist!
+		Description: actor-valentines_giga_chad.description
 		BuildLimit: 1
 		BuildDurationModifier: 50
 	RevealsShroud:
@@ -2517,7 +2517,7 @@ valentines_dd:
 		BuildPaletteOrder: 2
 		Prerequisites: valentines_sc2kmarina
 		Queue: Naval.Valentine
-		Description: Destroys the hearts of those in love.
+		Description: actor-valentines_dd.description
 		BuildDuration: 750
 		BuildDurationModifier: 100
 	RenderSprites:
@@ -2581,7 +2581,7 @@ valentines_ca:
 		BuildPaletteOrder: 3
 		Prerequisites: valentines_sc2kmarina
 		Queue: Naval.Valentine
-		Description: Fires Hearts and Poison Pills at the same time.
+		Description: actor-valentines_ca.description
 		BuildDuration: 1000
 		BuildDurationModifier: 100
 	RenderSprites:
@@ -2658,7 +2658,7 @@ valentines_pt:
 		BuildPaletteOrder: 1
 		Prerequisites: valentines_sc2kmarina
 		Queue: Naval.Valentine
-		Description: Fires a powerful lovelaser.
+		Description: actor-valentines_pt.description
 		BuildDuration: 500
 		BuildDurationModifier: 100
 	RenderSprites:
@@ -2685,7 +2685,7 @@ valentines_lst:
 		BuildPaletteOrder: 10
 		Prerequisites: valentines_sc2kmarina
 		Queue: Naval.Valentine
-		Description: Valentines Transport.
+		Description: actor-valentines_lst.description
 		BuildDurationModifier: 50
 	RenderSprites:
 		Image: valentines_lst
@@ -2700,7 +2700,7 @@ valentines_swan:
 		BuildPaletteOrder: 4
 		Prerequisites:
 		Queue: Naval.Valentine
-		Description: Swan filled with explosives.
+		Description: actor-valentines_swan.description
 		BuildDuration: 1250
 		BuildDurationModifier: 100
 	Valued:

@@ -48,10 +48,10 @@ civ2_district_capital_bronze:
 	damaged-idle: 
 	dead: 
 	make: 
-	bib: 
-		# Filename: bib3.tem
-		# UseTilesetExtension: true
-		# Length: *
+	bib:
+	# 	# Filename: bib3.tem
+	# 	UseTilesetExtension: true
+		Start: 0
 		Scale: 1.0
 	icon: 
 		Filename: civilization_2_icons.png
@@ -68,6 +68,7 @@ civ2_district_capital_bronze:
 civ2_district_capital_classic:
 	Inherits: civ2_district_capital_bronze
 	Inherits@bib: ^WithBuildingBib3
+	bib:
 	icon: 
 		Filename: civilization_2_icons.png
 		Start: 7
@@ -75,6 +76,7 @@ civ2_district_capital_classic:
 civ2_district_capital_medieval:
 	Inherits: civ2_district_capital_classic
 	Inherits@bib: ^WithBuildingBib3
+	bib:
 	icon: 
 		Filename: civilization_2_icons.png
 		Start: 11
@@ -82,6 +84,7 @@ civ2_district_capital_medieval:
 civ2_district_capital_industrial:
 	Inherits: civ2_district_capital_medieval
 	Inherits@bib: ^WithBuildingBib3
+	bib:
 	icon: 
 		Filename: civilization_2_icons.png
 		Start: 15
@@ -89,6 +92,7 @@ civ2_district_capital_industrial:
 civ2_district_capital_modern:
 	Inherits: civ2_district_capital_industrial
 	Inherits@bib: ^WithBuildingBib3
+	bib:
 	icon: 
 		Filename: civilization_2_icons.png
 		Start: 19
@@ -1424,7 +1428,7 @@ civ2_paratroopers:
 	Defaults: 
 		Filename: civilization2_units.shp
 		Scale: 1.0
-	idle: invisibleitem
+	idle:
 	stand:
 		Facings: 2
 		Combine:
