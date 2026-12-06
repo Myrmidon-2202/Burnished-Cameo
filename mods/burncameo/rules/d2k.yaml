@@ -72,7 +72,7 @@ World:
 		ClassName: Light Support
 		Factions: ordos
 		BaseActor: d2k_mcv.ordos
-		SupportActors: light_inf, light_inf, heavy_inf, trooper, trooper, rocket_raider_ixian, combat_tank_ixian
+		SupportActors: chem_troop, chem_troop, ordos_aatrooper, ordos_aatrooper, ordos_aatrooper, raider, combat_tank_o
 		InnerSupportRadius: 3
 		OuterSupportRadius: 5
 	StartingUnits@ordos_h:
@@ -80,7 +80,7 @@ World:
 		ClassName: Heavy Support
 		Factions: ordos
 		BaseActor: d2k_mcv.ordos
-		SupportActors: light_inf, light_inf, heavy_inf, trooper, trooper, rocket_raider_ixian, heavy_rocket_raider_ixian, combat_tank_ixian, duelist_tank
+		SupportActors: chem_troop, chem_troop, ordos_aatrooper, ordos_aatrooper, ordos_aatrooper, raider, raider, combat_tank_o, combat_tank_o
 		InnerSupportRadius: 3
 		OuterSupportRadius: 5
 	StartingUnits@atreides:
@@ -10251,7 +10251,7 @@ d2k_autogun_tank_small:
 	Inherits@AUTOTARGET: ^AutoTargetAllAssaultMove
 	-AutoTargetPriority@VEHICLE:
 	Valued:
-		Cost: 575
+		Cost: 675
 	Tooltip:
 		Name: Combat Autogun Tank
 	Buildable:
@@ -11255,7 +11255,7 @@ deviator:
 		Description: actor-combat_tank.description
 		IconPalette: d2kunit
 	Valued:
-		Cost: 600
+		Cost: 800
 	Tooltip:
 		Name: Combat Tank
 	UpdatesPlayerStatistics:
@@ -11315,7 +11315,7 @@ combat_tank_h:
 		IconPalette: d2kunit
 		Prerequisites: heavy_factory.harkonnen
 	Valued:
-		Cost: 600
+		Cost: 850
 	Tooltip:
 		Name: Combat Tank
 	UpdatesPlayerStatistics:
@@ -11363,7 +11363,7 @@ combat_tank_o:
 	Mobile:
 		Speed: 85
 	Health:
-		HP: 58000
+		HP: 54000
 	GrantConditionOnPrerequisite@ORDOS:
 		Condition: faction.ordos
 		Prerequisites: faction.ordos
@@ -11384,7 +11384,7 @@ combat_tank_o_stealth:
 		Description: actor-combat_tank_o_stealth.description
 		IconPalette: windows256
 	Valued:
-		Cost: 1000
+		Cost: 1100
 	Tooltip:
 		Name: Tank Destroyer
 	Turreted:
@@ -11396,7 +11396,7 @@ combat_tank_o_stealth:
 		LocalOffset: 750,0,0
 		-MuzzleSequence:
 	Health:
-		HP: 60000
+		HP: 55000
 	-AttackTurreted:
 	AttackFrontal:
 		FacingTolerance: 0
@@ -11485,7 +11485,7 @@ combat_tank_corrino:
 	Valued:
 		Cost: 1000
 	Health:
-		HP: 60000
+		HP: 65000
 	Tooltip:
 		Name: Silver Lion
 	Buildable:
