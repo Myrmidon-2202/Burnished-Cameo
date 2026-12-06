@@ -1,0 +1,73 @@
+MapFormat: 12
+
+RequiresMod: burncameo
+
+Title: Blazing River of Fire
+
+Author: OpenOP2
+
+Tileset: OUTPOST2
+
+MapSize: 66,130
+
+Bounds: 1,1,62,126
+
+Visibility: Lobby
+
+Categories: Outpost2
+
+Players:
+	PlayerReference@Neutral:
+		Name: Neutral
+		OwnsWorld: True
+		NonCombatant: True
+		Faction: eden
+	PlayerReference@Creeps:
+		Name: Creeps
+		NonCombatant: True
+		Faction: eden
+		Enemies: Multi0, Multi1
+	PlayerReference@Multi0:
+		Name: Multi0
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+	PlayerReference@Multi1:
+		Name: Multi1
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+
+Actors:
+	Actor0: mpspawn
+		Faction: eden
+		Location: 23,33
+		Owner: Multi0
+	Actor1: mpspawn
+		Faction: eden
+		Location: 48,102
+		Owner: Multi1
+	Actor2: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 32,71
+	Actor3: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 51,71
+	Actor4: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 6,8
+	Actor5: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 50,120
+	Actor6: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 51,90
+	Actor7: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 36,98
+	Actor8: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 39,31
+	Actor9: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 23,42

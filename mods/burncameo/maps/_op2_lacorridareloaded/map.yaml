@@ -1,0 +1,109 @@
+MapFormat: 12
+
+RequiresMod: burncameo
+
+Title: La Corrida Reloaded
+
+Author: OpenOP2
+
+Tileset: OUTPOST2
+
+MapSize: 130,130
+
+Bounds: 1,1,126,126
+
+Visibility: Lobby
+
+Categories: Outpost2
+
+Players:
+	PlayerReference@Neutral:
+		Name: Neutral
+		OwnsWorld: True
+		NonCombatant: True
+		Faction: eden
+	PlayerReference@Creeps:
+		Name: Creeps
+		NonCombatant: True
+		Faction: eden
+		Enemies: Multi0, Multi1, Multi2, Multi3
+	PlayerReference@Multi0:
+		Name: Multi0
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+	PlayerReference@Multi1:
+		Name: Multi1
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+	PlayerReference@Multi2:
+		Name: Multi2
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+	PlayerReference@Multi3:
+		Name: Multi3
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+
+Actors:
+	Actor0: mpspawn
+		Faction: eden
+		Location: 16,14
+		Owner: Multi0
+	Actor1: mpspawn
+		Faction: eden
+		Location: 113,16
+		Owner: Multi1
+	Actor2: mpspawn
+		Faction: eden
+		Location: 115,115
+		Owner: Multi3
+	Actor3: mpspawn
+		Faction: eden
+		Location: 13,107
+		Owner: Multi2
+	Actor4: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 63,64
+	Actor5: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 68,68
+	Actor6: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 103,117
+	Actor7: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 120,107
+	Actor8: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 119,24
+	Actor9: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 104,14
+	Actor10: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 28,10
+	Actor11: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 10,23
+	Actor12: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 13,96
+	Actor13: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 26,109
+	Actor14: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 82,88
+	Actor15: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 83,35
+	Actor16: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 51,29
+	Actor17: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 49,85
