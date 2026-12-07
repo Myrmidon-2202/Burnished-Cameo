@@ -1,0 +1,103 @@
+MapFormat: 12
+
+RequiresMod: burncameo
+
+Title: Triple Biohazard
+
+Author: OpenOP2
+
+Tileset: OUTPOST2
+
+MapSize: 130,130
+
+Bounds: 1,1,126,126
+
+Visibility: Lobby
+
+Categories: Outpost2
+
+Players:
+	PlayerReference@Neutral:
+		Name: Neutral
+		OwnsWorld: True
+		NonCombatant: True
+		Faction: eden
+	PlayerReference@Creeps:
+		Name: Creeps
+		NonCombatant: True
+		Faction: eden
+		Enemies: Multi0, Multi1, Multi2
+	PlayerReference@Multi0:
+		Name: Multi0
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+	PlayerReference@Multi1:
+		Name: Multi1
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+	PlayerReference@Multi2:
+		Name: Multi2
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+
+Actors:
+	Actor0: mpspawn
+		Faction: eden
+		Location: 15,19
+		Owner: Multi0
+	Actor1: mpspawn
+		Faction: eden
+		Location: 119,22
+		Owner: Multi1
+	Actor2: mpspawn
+		Faction: eden
+		Location: 77,117
+		Owner: Multi2
+	Actor3: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 58,67
+	Actor4: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 71,65
+	Actor5: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 68,79
+	Actor6: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 37,85
+	Actor7: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 99,91
+	Actor8: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 69,32
+	Actor9: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 122,12
+	Actor10: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 18,6
+	Actor11: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 89,122
+	Actor12: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 63,104
+	Actor13: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 25,42
+	Actor14: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 110,30
+	Actor15: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 117,105
+	Actor16: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 78,5
+	Actor17: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 18,109

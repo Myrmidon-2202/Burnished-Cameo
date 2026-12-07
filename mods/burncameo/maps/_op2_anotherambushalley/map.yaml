@@ -1,0 +1,61 @@
+MapFormat: 12
+
+RequiresMod: burncameo
+
+Title: Another Ambush Alley
+
+Author: OpenOP2
+
+Tileset: OUTPOST2
+
+MapSize: 66,66
+
+Bounds: 1,1,62,62
+
+Visibility: Lobby
+
+Categories: Outpost2
+
+Players:
+	PlayerReference@Neutral:
+		Name: Neutral
+		OwnsWorld: True
+		NonCombatant: True
+		Faction: eden
+	PlayerReference@Creeps:
+		Name: Creeps
+		NonCombatant: True
+		Faction: eden
+		Enemies: Multi0, Multi1
+	PlayerReference@Multi0:
+		Name: Multi0
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+	PlayerReference@Multi1:
+		Name: Multi1
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+
+Actors:
+	Actor0: mpspawn
+		Faction: eden
+		Location: 8,8
+		Owner: Multi0
+	Actor1: mpspawn
+		Faction: eden
+		Location: 56,54
+		Owner: Multi1
+	Actor2: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 57,44
+	Actor3: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 7,20
+	Actor4: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 54,17
+	Actor5: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 5,44

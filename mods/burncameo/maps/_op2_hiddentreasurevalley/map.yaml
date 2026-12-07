@@ -1,0 +1,115 @@
+MapFormat: 12
+
+RequiresMod: burncameo
+
+Title: Hidden Treasure Valley
+
+Author: OpenOP2
+
+Tileset: OUTPOST2
+
+MapSize: 130,130
+
+Bounds: 1,1,126,126
+
+Visibility: Lobby
+
+Categories: Outpost2
+
+Players:
+	PlayerReference@Neutral:
+		Name: Neutral
+		OwnsWorld: True
+		NonCombatant: True
+		Faction: eden
+	PlayerReference@Creeps:
+		Name: Creeps
+		NonCombatant: True
+		Faction: eden
+		Enemies: Multi0, Multi1, Multi2, Multi3
+	PlayerReference@Multi0:
+		Name: Multi0
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+	PlayerReference@Multi1:
+		Name: Multi1
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+	PlayerReference@Multi2:
+		Name: Multi2
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+	PlayerReference@Multi3:
+		Name: Multi3
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+
+Actors:
+	Actor0: mpspawn
+		Faction: eden
+		Location: 18,19
+		Owner: Multi0
+	Actor1: mpspawn
+		Faction: eden
+		Location: 107,12
+		Owner: Multi1
+	Actor2: mpspawn
+		Faction: eden
+		Location: 113,111
+		Owner: Multi2
+	Actor3: mpspawn
+		Faction: eden
+		Location: 17,110
+		Owner: Multi3
+	Actor4: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 6,119
+	Actor5: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 6,6
+	Actor6: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 119,6
+	Actor7: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 123,120
+	Actor8: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 30,33
+	Actor9: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 104,30
+	Actor10: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 94,100
+	Actor11: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 26,95
+	Actor12: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 62,12
+	Actor13: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 63,11
+	Actor14: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 119,75
+	Actor15: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 120,74
+	Actor16: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 52,115
+	Actor17: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 51,116
+	Actor18: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 6,70
+	Actor19: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 5,71

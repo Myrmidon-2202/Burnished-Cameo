@@ -1,0 +1,109 @@
+MapFormat: 12
+
+RequiresMod: burncameo
+
+Title: Silver Wishbone
+
+Author: OpenOP2
+
+Tileset: OUTPOST2
+
+MapSize: 130,66
+
+Bounds: 1,1,126,62
+
+Visibility: Lobby
+
+Categories: Outpost2
+
+Players:
+	PlayerReference@Neutral:
+		Name: Neutral
+		OwnsWorld: True
+		NonCombatant: True
+		Faction: eden
+	PlayerReference@Creeps:
+		Name: Creeps
+		NonCombatant: True
+		Faction: eden
+		Enemies: Multi0, Multi1, Multi2, Multi3
+	PlayerReference@Multi0:
+		Name: Multi0
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+	PlayerReference@Multi1:
+		Name: Multi1
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+	PlayerReference@Multi2:
+		Name: Multi2
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+	PlayerReference@Multi3:
+		Name: Multi3
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+
+Actors:
+	Actor0: mpspawn
+		Faction: eden
+		Location: 12,9
+		Owner: Multi0
+	Actor1: mpspawn
+		Faction: eden
+		Location: 121,8
+		Owner: Multi1
+	Actor2: mpspawn
+		Faction: eden
+		Location: 12,51
+		Owner: Multi2
+	Actor3: mpspawn
+		Faction: eden
+		Location: 112,47
+		Owner: Multi3
+	Actor4: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 65,54
+	Actor5: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 64,53
+	Actor6: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 66,53
+	Actor7: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 64,55
+	Actor8: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 66,55
+	Actor9: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 3,21
+	Actor10: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 113,2
+	Actor11: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 122,54
+	Actor12: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 3,59
+	Actor13: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 63,14
+	Actor14: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 112,22
+	Actor15: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 41,6
+	Actor16: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 87,38
+	Actor17: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 46,37

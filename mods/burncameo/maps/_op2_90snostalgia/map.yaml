@@ -1,0 +1,115 @@
+MapFormat: 12
+
+RequiresMod: burncameo
+
+Title: 90s Nostalgia
+
+Author: OpenOP2
+
+Tileset: OUTPOST2
+
+MapSize: 130,130
+
+Bounds: 1,1,126,126
+
+Visibility: Lobby
+
+Categories: Outpost2
+
+Players:
+	PlayerReference@Neutral:
+		Name: Neutral
+		OwnsWorld: True
+		NonCombatant: True
+		Faction: eden
+	PlayerReference@Creeps:
+		Name: Creeps
+		NonCombatant: True
+		Faction: eden
+		Enemies: Multi0, Multi1, Multi2, Multi3
+	PlayerReference@Multi0:
+		Name: Multi0
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+	PlayerReference@Multi1:
+		Name: Multi1
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+	PlayerReference@Multi2:
+		Name: Multi2
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+	PlayerReference@Multi3:
+		Name: Multi3
+		Playable: True
+		Faction: Random
+		Enemies: Creeps
+
+Actors:
+	Actor0: mpspawn
+		Faction: eden
+		Location: 11,9
+		Owner: Multi0
+	Actor1: mpspawn
+		Faction: eden
+		Location: 120,9
+		Owner: Multi1
+	Actor2: mpspawn
+		Faction: eden
+		Location: 118,117
+		Owner: Multi3
+	Actor3: mpspawn
+		Faction: eden
+		Location: 12,115
+		Owner: Multi2
+	Actor4: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 112,105
+	Actor5: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 105,15
+	Actor6: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 16,22
+	Actor7: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 24,110
+	Actor8: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 72,67
+	Actor9: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 57,61
+	Actor10: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 71,66
+	Actor11: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 56,62
+	Actor12: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 92,13
+	Actor13: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 15,35
+	Actor14: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 36,113
+	Actor15: op2_commonore_beacon_3bar
+		Owner: Neutral
+		Location: 115,93
+	Actor16: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 57,121
+	Actor17: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 122,70
+	Actor18: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 70,5
+	Actor19: op2_rareore_beacon_3bar
+		Owner: Neutral
+		Location: 6,58
