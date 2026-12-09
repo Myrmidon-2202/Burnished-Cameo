@@ -6412,6 +6412,7 @@ chpower:
 	Voiced:
 		VoiceSet: CHNuclearReactorVoice
 	ProvidesPrerequisite@buildingname:
+		Prerequisite: chpower
 	ProductionCostMultiplier@haspower:
 		Multiplier: 30
 		Prerequisites: !anypower
@@ -6449,6 +6450,8 @@ chpower2:
 		Name: Advanced Nuclear Plant
 	Valued:
 		Cost: 900 #500
+	ProvidesPrerequisite@buildingname:
+		Prerequisite: chpower
 	Power:
 		Amount: 500
 	RenderSprites:
