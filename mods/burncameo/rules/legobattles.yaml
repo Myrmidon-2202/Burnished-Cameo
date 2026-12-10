@@ -380,7 +380,7 @@ World:
 		Weapon: HeliExplode
 		EmptyWeapon: HeliExplode
 	Power:
-		Amount: -20
+		Amount: -100
 	DetectCloaked:
 		CloakTypes: Cloak, Underwater
 		Range: 9c0
@@ -475,7 +475,7 @@ World:
 		Range: 7c0
 	#Food
 	Power:
-		Amount: -20
+		Amount: -100
 	DetectCloaked:
 		DetectionTypes: Underwater
 		Range: 4c0
@@ -499,7 +499,7 @@ World:
 		Range: 7c0
 	#Food
 	Power:
-		Amount: -10
+		Amount: -100
 	DetectCloaked:
 		DetectionTypes: Underwater
 		Range: 4c0
@@ -541,6 +541,19 @@ World:
 	RenderDetectionCircle:
 	Selectable:
 		DecorationBounds: 1536, 1536
+
+^LegoUnitProduction:
+	Inherits@prod: ^ProducesUnits
+	GrantConditionOnPowerState@supply:
+		Condition: lowpower
+		ValidPowerStates: Low, Critical
+	ProvidesPrerequisite@supplylimit:
+		Prerequisite: supplylimit
+		RequiresCondition: lowpower
+	Production:
+		PauseOnCondition: lowpower
+	# Production@CLASSICPRODUCTIONQUEUES:
+	# 	PauseOnCondition: lowpower
 
 ^lego_building:
 	Inherits: ^BaseBuilding
@@ -584,6 +597,7 @@ World:
 
 ^lego_barracks:
 	Inherits@shape: ^3x3Shape
+	Inherits@Production: ^LegoUnitProduction
 	Inherits: ^BaseBuilding
 	Valued:
 		Cost: 800
@@ -640,6 +654,7 @@ World:
 
 ^lego_vehiclefactory:
 	Inherits@shape: ^3x3Shape
+	Inherits@Production: ^LegoUnitProduction
 	Inherits: ^BaseBuilding
 	Valued:
 		Cost: 800
@@ -713,6 +728,7 @@ World:
 
 ^lego_shipyard:
 	Inherits@shape: ^3x3Shape
+	Inherits@Production: ^LegoUnitProduction
 	Inherits: ^BaseBuilding
 	Valued:
 		Cost: 800
@@ -778,7 +794,7 @@ World:
 		Cost: 800
 	Buildable:
 		BuildPaletteOrder: 20
-		BuildDuration: 1500
+		BuildDuration: 1750
 		BuildDurationModifier: 15
 	Building:
 		Footprint: xx xx
@@ -853,7 +869,7 @@ World:
 		Speed: 65
 	#Food
 	Power:
-		Amount: -2
+		Amount: -100
 	RevealsShroud:
 		Range: 8c0
 	DetectCloaked:
@@ -894,6 +910,7 @@ astro_conyard:
 	Inherits@CPQWP: ^CPQCondition
 	Inherits@ai: ^AIConyardCash
 	Inherits@ref: ^Refinery
+	Inherits@Production: ^LegoUnitProduction
 	Inherits@conyard: ^Conyard
 	Valued:
 		Cost: 3000
@@ -1015,7 +1032,6 @@ astro_biodome:
 		VoiceSet: biodomevoice
 	ProvidesPrerequisite:
 		Prerequisite: ASTRO_BIODOME
-
 
 astro_harvester:
 	Inherits@ref: ^Refinery
@@ -1547,7 +1563,7 @@ astro_gemma:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~astro_conyard
 		Description: actor-astro_gemma.description
 		BuildLimit: 1
@@ -1739,7 +1755,7 @@ astro_space_police_captain:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~astro_conyard 
 		Description: actor-astro_space_police_captain.description
 		BuildLimit: 1
@@ -1949,7 +1965,7 @@ astro_biff:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~astro_conyard
 		Description: actor-astro_biff.description
 		BuildLimit: 1
@@ -2193,7 +2209,7 @@ astro_claw_tank:
 		Prerequisites: ~astro_vehiclefactory
 		Description: actor-astro_claw_tank.description
 	Power:
-		Amount: -20
+		Amount: -100
 	Health:
 		HP: 45000
 	Armament:
@@ -2233,13 +2249,13 @@ astro_transport:
 	Inherits@AUTOTARGET: ^AutoTargetAll
 	Inherits: ^PropagandaSelfHeallego
 	Tooltip:
-		Name: Astro Transport
+		Name: Earth Transport
 	Armament:
 		Weapon: legoranged
 	Armament@aa:
 		Weapon: legorangedaa
 	Valued:
-		Cost: 600
+		Cost: 750
 	Health:
 		HP: 85000
 	Armor:
@@ -2252,7 +2268,7 @@ astro_transport:
 		Queue: Vehicle.Legobattles
 		Description: actor-astro_transport.description
 	Power:
-		Amount: -75
+		Amount: -100
 	Selectable:
 		DecorationBounds: 1280, 1280, 0, 0
 	Voiced:
@@ -2286,7 +2302,7 @@ astro_special_starfighter:
 		Queue: Vehicle.Legobattles
 		Description: actor-astro_special_starfighter.description
 	Power:
-		Amount: -75
+		Amount: -100
 	Selectable:
 		DecorationBounds: 1280, 1280, 0, 0
 	Voiced:
@@ -2321,7 +2337,7 @@ astro_space_police_cruiser:
 		Queue: Vehicle
 		Description: actor-astro_space_police_cruiser.description
 	Power:
-		Amount: -75
+		Amount: -175
 	DetectCloaked:
 		CloakTypes: Cloak, Underwater
 		Range: 9c0
@@ -2361,9 +2377,9 @@ astro_starship2:
 		Prerequisites: ~astro_vehiclefactory
 		Queue: Vehicle.Legobattles
 		Description: actor-astro_starship2.description
-		BuildDuration: 1140
+		BuildDuration: 2000
 	Power:
-		Amount: -75
+		Amount: -200
 	RenderSprites:
 		Image: astro_starship2
 	Selectable:
@@ -2379,6 +2395,7 @@ lego_alien_conyard:
 	Inherits: ^BaseBuilding
 	Inherits@shape: ^3x3Shape
 	Inherits@ref: ^Refinery
+	Inherits@Production: ^LegoUnitProduction
 	Inherits@conyard: ^Conyard
 	Tooltip:
 		Name: Crater Base
@@ -3007,7 +3024,7 @@ alien_commander:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~lego_alien_conyard
 		Description: actor-alien_commander.description
 		BuildLimit: 1
@@ -3198,7 +3215,7 @@ alien_queen:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~lego_alien_conyard
 		Description: actor-alien_queen.description
 		BuildLimit: 1
@@ -3389,7 +3406,7 @@ space_criminal_leader:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~lego_alien_conyard
 		Description: actor-space_criminal_leader.description
 		BuildLimit: 1
@@ -3616,7 +3633,7 @@ alien_attack_ship:
 		Prerequisites: ~alien_vehiclefactory
 		Description: actor-alien_attack_ship.description
 	Power:
-		Amount: -20
+		Amount: -100
 	Health:
 		HP: 45000
 	Armament:
@@ -3657,7 +3674,7 @@ alien_transport_ship:
 	Armament@aa:
 		Weapon: legorangedaa
 	Valued:
-		Cost: 600
+		Cost: 750
 	Health:
 		HP: 85000
 	Armor:
@@ -3670,7 +3687,7 @@ alien_transport_ship:
 		Queue: Vehicle.Legobattles
 		Description: actor-alien_transport_ship.description
 	Power:
-		Amount: -75
+		Amount: -100
 	Selectable:
 		DecorationBounds: 1280, 1280, 0, 0
 	Voiced:
@@ -3706,7 +3723,7 @@ alien_strike_ship:
 		Queue: Vehicle.Legobattles
 		Description: actor-alien_strike_ship.description
 	Power:
-		Amount: -75
+		Amount: -100
 	Selectable:
 		DecorationBounds: 1280, 1280, 0, 0
 	Voiced:
@@ -3743,7 +3760,7 @@ alien_space_criminal_hotrod:
 		Queue: Vehicle.Legobattles
 		Description: actor-alien_space_criminal_hotrod.description
 	Power:
-		Amount: -75
+		Amount: -175
 	DetectCloaked:
 		CloakTypes: Cloak, Underwater
 		Range: 9c0
@@ -3784,9 +3801,9 @@ alien_assault_ship:
 		Prerequisites: ~alien_vehiclefactory
 		Queue: Vehicle.Legobattles
 		Description: actor-alien_assault_ship.description
-		BuildDuration: 1140
+		BuildDuration: 2000
 	Power:
-		Amount: -75
+		Amount: -200
 	Selectable:
 		DecorationBounds: 1280, 1280, 0, 0
 	Voiced:
@@ -3802,6 +3819,7 @@ lego_imperial_conyard:
 	Inherits: ^BaseBuilding
 	Inherits@shape: ^3x3Shape
 	Inherits@ref: ^Refinery
+	Inherits@Production: ^LegoUnitProduction
 	Inherits@conyard: ^Conyard
 	Tooltip:
 		Name: Fortress
@@ -4496,7 +4514,7 @@ imperial_culverin:
 		Prerequisites: ~imperial_vehiclefactory
 		Description: actor-imperial_culverin.description
 	Power:
-		Amount: -20
+		Amount: -100
 	Health:
 		HP: 30000
 	Armament:
@@ -4553,7 +4571,7 @@ imperial_flying_ship:
 		Queue: Vehicle.Legobattles
 		Description: actor-imperial_flying_ship.description
 	Power:
-		Amount: -75
+		Amount: -100
 	DetectCloaked:
 		CloakTypes: Cloak, Underwater
 		Range: 9c0
@@ -4661,7 +4679,7 @@ imperial_governor_broadside:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~lego_imperial_conyard
 		Description: actor-imperial_governor_broadside.description
 		BuildLimit: 1
@@ -4852,7 +4870,7 @@ imperial_camilla:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~lego_imperial_conyard
 		Description: actor-imperial_camilla.description
 		BuildLimit: 1
@@ -5043,7 +5061,7 @@ imperial_ninja_master:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~lego_imperial_conyard
 		Description: actor-imperial_ninja_master.description
 		BuildLimit: 1
@@ -5238,6 +5256,7 @@ lego_pirate_conyard:
 	Inherits: ^BaseBuilding
 	Inherits@shape: ^3x3Shape
 	Inherits@ref: ^Refinery
+	Inherits@Production: ^LegoUnitProduction
 	Inherits@conyard: ^Conyard
 	Tooltip:
 		Name: Pirates Hold
@@ -5931,7 +5950,7 @@ pirate_cannon:
 		Prerequisites: ~pirate_vehiclefactory
 		Description: actor-pirate_cannon.description
 	Power:
-		Amount: -20
+		Amount: -100
 	Health:
 		HP: 30000
 	Armament:
@@ -5984,7 +6003,7 @@ pirate_tiki_golem:
 		Prerequisites: ~pirate_vehiclefactory
 		Description: actor-pirate_tiki_golem.description
 	Power:
-		Amount: -20
+		Amount: -100
 	Health:
 		HP: 55000
 	Armament:
@@ -6109,7 +6128,7 @@ pirate_captain_brickbeard:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~lego_pirate_conyard
 		Description: actor-pirate_captain_brickbeard.description
 		BuildLimit: 1
@@ -6300,7 +6319,7 @@ pirate_lady_pirate:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~lego_pirate_conyard
 		Description: actor-pirate_lady_pirate.description
 		BuildLimit: 1
@@ -6491,7 +6510,7 @@ pirate_king_kahuka:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~lego_pirate_conyard
 		Description: actor-pirate_king_kahuka.description
 		BuildLimit: 1
@@ -6744,6 +6763,7 @@ lego_king_conyard:
 	Inherits: ^BaseBuilding
 	Inherits@shape: ^3x3Shape
 	Inherits@ref: ^Refinery
+	Inherits@Production: ^LegoUnitProduction
 	Inherits@conyard: ^Conyard
 	Tooltip:
 		Name: Castle
@@ -7435,7 +7455,7 @@ king_ballista:
 		Prerequisites: ~king_vehiclefactory
 		Description: actor-king_ballista.description
 	Power:
-		Amount: -20
+		Amount: -100
 	Health:
 		HP: 45000
 	Armament:
@@ -7488,7 +7508,7 @@ king_catapult:
 		Prerequisites: ~king_vehiclefactory
 		Description: actor-king_catapult.description
 	Power:
-		Amount: -20
+		Amount: -100
 	Health:
 		HP: 55000
 	Armament:
@@ -7545,7 +7565,7 @@ king_dwarf_glider:
 		Queue: Vehicle.Legobattles
 		Description: actor-king_dwarf_glider.description
 	Power:
-		Amount: -75
+		Amount: -100
 	DetectCloaked:
 		CloakTypes: Cloak, Underwater
 		Range: 9c0
@@ -7589,7 +7609,7 @@ king_dragon:
 		Description: actor-king_dragon.description
 		BuildDuration: 1140
 	Power:
-		Amount: -75
+		Amount: -150
 	DetectCloaked:
 		CloakTypes: Cloak, Underwater
 		Range: 9c0
@@ -7633,7 +7653,7 @@ king_king:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~lego_king_conyard
 		Description: actor-king_king.description
 		BuildLimit: 1
@@ -7824,7 +7844,7 @@ king_queen:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~lego_king_conyard
 		Description: actor-king_queen.description
 		BuildLimit: 1
@@ -8015,7 +8035,7 @@ king_dwarf_king:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~lego_king_conyard
 		Description: actor-king_dwarf_king.description
 		BuildLimit: 1
@@ -8207,6 +8227,7 @@ lego_wizard_conyard:
 	Inherits: ^BaseBuilding
 	Inherits@shape: ^3x3Shape
 	Inherits@ref: ^Refinery
+	Inherits@Production: ^LegoUnitProduction
 	Inherits@conyard: ^Conyard
 	Tooltip:
 		Name: Skeleton Tower
@@ -8900,7 +8921,7 @@ wizard_siege_tower:
 		Prerequisites: ~wizard_vehiclefactory
 		Description: actor-wizard_siege_tower.description
 	Power:
-		Amount: -20
+		Amount: -100
 	Health:
 		HP: 45000
 	Armament:
@@ -8953,7 +8974,7 @@ wizard_troll_giant:
 		Prerequisites: ~wizard_vehiclefactory
 		Description: actor-wizard_troll_giant.description
 	Power:
-		Amount: -20
+		Amount: -100
 	Health:
 		HP: 55000
 	Armament:
@@ -9010,7 +9031,7 @@ wizard_troll_blimp:
 		Queue: Vehicle.Legobattles
 		Description: actor-wizard_troll_blimp.description
 	Power:
-		Amount: -75
+		Amount: -100
 	DetectCloaked:
 		CloakTypes: Cloak, Underwater
 		Range: 9c0
@@ -9053,7 +9074,7 @@ wizard_dragon:
 		Description: actor-wizard_dragon.description
 		BuildDuration: 1140
 	Power:
-		Amount: -75
+		Amount: -150
 	DetectCloaked:
 		CloakTypes: Cloak, Underwater
 		Range: 9c0
@@ -9097,7 +9118,7 @@ wizard_wizard:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~lego_wizard_conyard
 		Description: actor-wizard_wizard.description
 		BuildLimit: 1
@@ -9288,7 +9309,7 @@ wizard_sorceress:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~lego_wizard_conyard
 		Description: actor-wizard_sorceress.description
 		BuildLimit: 1
@@ -9479,7 +9500,7 @@ wizard_troll_king:
 	Buildable:
 		Queue: InfantryHero.Legobattles
 		BuildPaletteOrder: 60
-		BuildDuration: 1500
+		BuildDuration: 1750
 		Prerequisites: ~lego_wizard_conyard
 		Description: actor-wizard_troll_king.description
 		BuildLimit: 1
