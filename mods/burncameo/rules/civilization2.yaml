@@ -311,7 +311,7 @@ CIV2_DISTRICT_HOUSING_BRONZE:
 		Prerequisites: ~civ2_district_capital_bronze, ~!civ2_era_classic
 		Queue: Building, RABuilding
 		BuildDuration: 330
-		Description: Provides housing (power)
+		Description: Provides housing (power) and Researches.
 	Building:
 		Footprint: xX xx ==
 		Dimensions: 2,3
@@ -398,7 +398,7 @@ CIV2_DISTRICT_HOUSING_CLASSIC:
 		Name: Housing District [Classic]
 	Buildable:
 		Prerequisites: ~civ2_era_classic, ~!civ2_era_medieval
-		Description: Provides housing (power)
+		Description: Provides housing (power) and Researches.
 
 CIV2_DISTRICT_HOUSING_MEDIEVAL:
 	Inherits@CIV2_DISTRICT_HOUSING_CLASSIC: CIV2_DISTRICT_HOUSING_CLASSIC
@@ -406,7 +406,7 @@ CIV2_DISTRICT_HOUSING_MEDIEVAL:
 		Name: Housing District [Medieval]
 	Buildable:
 		Prerequisites: ~civ2_era_medieval, ~!civ2_era_industrial
-		Description: Provides housing (power)
+		Description: Provides housing (power) and Researches.
 
 CIV2_DISTRICT_HOUSING_INDUSTRIAL:
 	Inherits@CIV2_DISTRICT_HOUSING_MEDIEVAL: CIV2_DISTRICT_HOUSING_MEDIEVAL
@@ -414,7 +414,7 @@ CIV2_DISTRICT_HOUSING_INDUSTRIAL:
 		Name: Housing District [Industrial]
 	Buildable:
 		Prerequisites: ~civ2_era_industrial, ~!civ2_era_modern
-		Description: Provides housing (power)
+		Description: Provides housing (power) and Researches.
 
 CIV2_DISTRICT_HOUSING_MODERN:
 	Inherits@CIV2_DISTRICT_HOUSING_INDUSTRIAL: CIV2_DISTRICT_HOUSING_INDUSTRIAL
@@ -422,7 +422,7 @@ CIV2_DISTRICT_HOUSING_MODERN:
 		Name: Housing District [Modern]
 	Buildable:
 		Prerequisites: ~civ2_era_modern
-		Description: Provides housing (power)
+		Description: Provides housing (power) and Researches.
 
 CIV2_DISTRICT_RESOURCE_BRONZE:
 	Inherits: ^Civ2Building
@@ -784,7 +784,7 @@ CIV2_AIR_DISTRICT:
 	Inherits@sell: ^RASpawnActorsOnSell
 	Inherits@hpad: ^IsAircraftFactoryOld
 	Buildable:
-		Prerequisites: ~civ2_district_capital_bronze
+		Prerequisites: ~civ2_district_capital_bronze, ~civ2_era_industrial
 		Queue: Building, RABuilding
 	Tooltip:
 		Name: Air District
@@ -900,7 +900,7 @@ CIV2_AA_DISTRICT:
 		Name: AA District
 	Buildable:
 		BuildPaletteOrder: 5
-		Prerequisites: ~civ2_district_capital_bronze
+		Prerequisites: ~civ2_district_capital_bronze, ~civ2_era_industrial
 		Queue: Defence, RADefence
 		BuildDuration: 750
 		BuildDurationModifier: 50
@@ -966,7 +966,7 @@ CIV2_MCV:
 	Buildable:
 		BuildPaletteOrder: 100
 		Prerequisites: ~wweap, anyhq, ~techlevel.medium
-		Queue: Vehicle, RAVehicle
+		Queue: Infantry.CIV2
 		BuildDuration: 3750
 		BuildDurationModifier: 40
 		Description: Deploys into another Construction Yard.\n  Unarmed
@@ -1008,9 +1008,9 @@ civ2_minecart:
 		Name: Minecart
 		GenericName: Minecart
 	Buildable:
-		BuildPaletteOrder: 10
-		Prerequisites: ~wref
-		Queue: Vehicle, RAVehicle
+		BuildPaletteOrder: 1
+		Prerequisites:
+		Queue: Infantry.CIV2
 		BuildDuration: 1680
 		BuildDurationModifier: 40
 		Description: actor-wharv.description
@@ -1179,7 +1179,7 @@ civ2_alpinetroops:
 	Mobile:
 		Speed: 100
 	Valued:
-		Cost: 500
+		Cost: 400
 	Tooltip:
 		Name: Alpine Troops
 
@@ -1203,7 +1203,7 @@ civ2_marines:
 		Description: Amphibious Infantry.
 		BuildDuration: 150
 	Valued:
-		Cost: 300
+		Cost: 600
 	Tooltip:
 		Name: Marines
 	Armament:
@@ -1221,37 +1221,6 @@ civ2_marines:
 		Locomotor: amphibius
 		TurnSpeed: 44
 		Speed: 138
-
-civ2_marines2:
-	Inherits: ^civ2_base_unit
-	Inherits@Template: ^MeleeInfantryTemplate
-	Inherits@anim: ^RA2Infantry
-	Inherits@swim: ^WithSwimsuit
-	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern, disabled
-		Description: Amphibious Infantry.
-		BuildDuration: 150
-	Valued:
-		Cost: 800
-	Tooltip:
-		Name: Marines
-	Armament:
-		Weapon: RA2MP5
-	AttackFrontal:
-		Voice: Attack
-		FacingTolerance: 0
-	AttackMove:
-		Voice: Attack
-	WithInfantryBody:
-		-DefaultAttackSequence:
-		AttackSequences:
-			primary: shoot
-	Voiced:
-		VoiceSet: SealVoice
-	RenderSprites:
-		Palette: td_temperat
-	WithIdleOverlay:
-		Sequence: smallflag
 
 civ2_paratroopers:
 	# Inherits: ^civ2_base_unit
@@ -1320,7 +1289,7 @@ civ2_chariot:
 		Description: Early Mounted Infantry.
 		BuildDuration: 150
 	Valued:
-		Cost: 500
+		Cost: 600
 	Tooltip:
 		Name: Chariot
 
@@ -1354,18 +1323,26 @@ civ2_horsemen:
 		Description: Basic calvary.
 		BuildDuration: 150
 	Valued:
-		Cost: 500
+		Cost: 300
+	Mobile:
+		Speed: 80
 	Tooltip:
 		Name: Horsemen
+	Health:
+		HP: 20000
 
 civ2_crusaders:
 	Inherits: ^civ2_base_unit
 	Buildable:
 		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_medieval, ~!civ2_era_industrial
 	Valued:
-		Cost: 500
+		Cost: 400
 	Tooltip:
 		Name: Crusaders
+	Mobile:
+		Speed: 100
+	Health:
+		HP: 25000
 
 civ2_knights:
 	Inherits: ^civ2_base_unit
@@ -1375,24 +1352,36 @@ civ2_knights:
 		Cost: 500
 	Tooltip:
 		Name: Knights
+	Mobile:
+		Speed: 120
+	Health:
+		HP: 28000
 
 civ2_dragoons:
 	Inherits: ^civ2_base_unit
 	Buildable:
 		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_medieval, ~!civ2_era_industrial
 	Valued:
-		Cost: 500
+		Cost: 600
 	Tooltip:
 		Name: Dragoons
+	Mobile:
+		Speed: 150
+	Health:
+		HP: 32000
 
 civ2_calvary:
 	Inherits: ^civ2_base_unit
 	Buildable:
 		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_industrial
 	Valued:
-		Cost: 500
+		Cost: 700
 	Tooltip:
 		Name: Calvary
+	Mobile:
+		Speed: 180
+	Health:
+		HP: 35000
 
 civ2_mechinf:
 	Inherits: ^civ2_base_unit
@@ -1403,7 +1392,7 @@ civ2_mechinf:
 	Armament:
 		Weapon: M60mg
 	Valued:
-		Cost: 500
+		Cost: 700
 	Tooltip:
 		Name: Mechanized Infantry
 
@@ -1416,7 +1405,7 @@ civ2_armor:
 	Armament:
 		Weapon: 90mm
 	Valued:
-		Cost: 500
+		Cost: 900
 	Tooltip:
 		Name: Armor
 
@@ -1444,7 +1433,7 @@ civ2_cannon:
 	Armament:
 		Weapon: wc2lightshipFire
 	Valued:
-		Cost: 500
+		Cost: 800
 	Tooltip:
 		Name: Cannon
 
@@ -1458,7 +1447,7 @@ civ2_artillery:
 		Weapon: 155mm
 		LocalOffset: 624,0,208
 	Valued:
-		Cost: 500
+		Cost: 1200
 	Tooltip:
 		Name: Artillery
 
@@ -1471,14 +1460,14 @@ civ2_howitzer:
 	Armament:
 		Weapon: SiegeTankSiegeCannon
 	Valued:
-		Cost: 500
+		Cost: 1500
 	Tooltip:
 		Name: Howitzer
 
 civ2_nuclearmissile:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern, disabled
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1487,7 +1476,7 @@ civ2_nuclearmissile:
 civ2_diplomat:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic, ~!civ2_era_medieval
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic, ~!civ2_era_medieval, disabled
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1496,7 +1485,7 @@ civ2_diplomat:
 civ2_spy:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_industrial
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_industrial, disabled
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1517,7 +1506,7 @@ civ2_fighter:
 	Buildable:
 		Queue: Aircraft.CIV2
 		BuildPaletteOrder: 30
-		Prerequisites: 
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_industrial, ~!civ2_era_modern
 		Description: actor-yak.description
 	Valued:
 		Cost: 800
@@ -1603,7 +1592,7 @@ civ2_bomber:
 	Buildable:
 		Queue: Aircraft.CIV2
 		BuildPaletteOrder: 50
-		Prerequisites: 
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_industrial, ~!civ2_era_modern
 		Description: actor-mig.description
 	Valued:
 		Cost: 1300
@@ -1680,7 +1669,7 @@ civ2_helicopter:
 	Inherits@eject: ^AircraftEjectOnDeath
 	Buildable:
 		BuildPaletteOrder: 40
-		Prerequisites:
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
 		Queue: Aircraft.CIV2
 		Description: actor-raheli.description
 	Valued:
@@ -1773,16 +1762,22 @@ civ2_helicopter:
 civ2_stealthfighter:
 	Inherits: civ2_bomber
 	Valued:
-		Cost: 500
+		Cost: 1100
 	Tooltip:
 		Name: Stealth Fighter
+	Buildable:
+		BuildPaletteOrder: 40
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
 
 civ2_stealthbomber:
 	Inherits: civ2_bomber
 	Valued:
-		Cost: 500
+		Cost: 1500
 	Tooltip:
 		Name: Stealth Bomber
+	Buildable:
+		BuildPaletteOrder: 40
+		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
 ####################################################################################################
 #		NAVAL
 ####################################################################################################
@@ -1794,7 +1789,7 @@ civ2_trireme:
 	Inherits@HCannonUpg: ^wc2_h_str_cannon
 	Inherits@HNavySUpg: ^wc2_h_str_navyshield
 	Buildable:
-		Prerequisites: ~civ2_naval_district
+		Prerequisites: ~civ2_naval_district, ~!civ2_era_classic
 		Queue: Naval.CIV2
 		Description: actor-wc2_human_elven_destroyer.description
 	Tooltip:
@@ -1814,20 +1809,29 @@ civ2_trireme:
 
 civ2_caravel:
 	Inherits: civ2_trireme
+	Buildable:
+		BuildPaletteOrder: 120
+		Prerequisites: ~civ2_naval_district, ~civ2_era_classic, ~!civ2_era_medieval
 	Valued:
-		Cost: 500
+		Cost: 400
 	Tooltip:
 		Name: Caravel
 
 civ2_galleon:
 	Inherits: civ2_trireme
+	Buildable:
+		BuildPaletteOrder: 120
+		Prerequisites: ~civ2_naval_district, ~civ2_era_classic, ~!civ2_era_medieval
 	Valued:
-		Cost: 500
+		Cost: 400
 	Tooltip:
 		Name: Galleon
 
 civ2_frigate:
 	Inherits: civ2_trireme
+	Buildable:
+		BuildPaletteOrder: 120
+		Prerequisites: ~civ2_naval_district, ~civ2_era_medieval, ~!civ2_era_industrial
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1835,62 +1839,89 @@ civ2_frigate:
 
 civ2_ironclad:
 	Inherits: civ2_trireme
+	Buildable:
+		BuildPaletteOrder: 120
+		Prerequisites: ~civ2_naval_district, ~civ2_era_industrial, ~!civ2_era_modern
 	Valued:
-		Cost: 500
+		Cost: 600
 	Tooltip:
 		Name: Iron Clad
 
 civ2_destroyer:
 	Inherits: civ2_trireme
+	Buildable:
+		BuildPaletteOrder: 120
+		Prerequisites: ~civ2_naval_district, ~civ2_era_modern
 	Valued:
-		Cost: 500
+		Cost: 800
 	Tooltip:
 		Name: Destroyer
 
 civ2_cruiser:
 	Inherits: civ2_trireme
+	Buildable:
+		BuildPaletteOrder: 120
+		Prerequisites: ~civ2_naval_district, ~civ2_era_industrial, ~!civ2_era_modern
 	Valued:
-		Cost: 500
+		Cost: 600
 	Tooltip:
 		Name: Cruiser
 
 civ2_aegiscruiser:
 	Inherits: civ2_trireme
+	Buildable:
+		BuildPaletteOrder: 120
+		Prerequisites: ~civ2_naval_district, ~civ2_era_modern
 	Valued:
-		Cost: 500
+		Cost: 700
 	Tooltip:
 		Name: Aegis Cruiser
 
 civ2_battleship:
 	Inherits: civ2_trireme
+	Buildable:
+		BuildPaletteOrder: 120
+		Prerequisites: ~civ2_naval_district, ~civ2_era_modern
 	Valued:
-		Cost: 500
+		Cost: 800
 	Tooltip:
 		Name: Battleship
 
 civ2_submarine:
 	Inherits: civ2_trireme
+	Buildable:
+		BuildPaletteOrder: 120
+		Prerequisites: ~civ2_naval_district, ~civ2_era_modern
 	Valued:
-		Cost: 500
+		Cost: 1000
 	Tooltip:
 		Name: Submarine
 
 civ2_carrier:
 	Inherits: civ2_trireme
+	Buildable:
+		BuildPaletteOrder: 120
+		Prerequisites: ~civ2_naval_district, ~civ2_era_modern
 	Valued:
-		Cost: 500
+		Cost: 1200
 	Tooltip:
 		Name: Carrier
 
 civ2_transport:
 	Inherits: civ2_trireme
+	Buildable:
+		BuildPaletteOrder: 120
+		Prerequisites: ~civ2_naval_district, ~civ2_era_industrial
 	Valued:
-		Cost: 500
+		Cost: 300
 	Tooltip:
 		Name: Transport
 
 civ2_cruisemsl:
 	Inherits: civ2_trireme
+	Buildable:
+		BuildPaletteOrder: 120
+		Prerequisites: ~civ2_naval_district, ~civ2_era_modern, disabled
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1924,7 +1955,7 @@ CIV2_ADVANCE_CONSTRUCTION:
 		Description: Advances your Civilization in the knowledge of Construction.
 		Prerequisites: ~civ2_district_capital_bronze
 	Valued:
-		Cost: 2000
+		Cost: 500
 	RenderSprites:
 		Image: civ2_advance_construction
 
@@ -1939,7 +1970,7 @@ CIV2_ADVANCE_MATHEMATICS:
 		Description: Advances your Civilization in the knowledge of Mathematics.
 		Prerequisites: ~civ2_district_capital_bronze
 	Valued:
-		Cost: 2000
+		Cost: 500
 	RenderSprites:
 		Image: civ2_advance_mathematics
 
@@ -1954,7 +1985,7 @@ CIV2_ADVANCE_WARRIORCODE:
 		Description: Advances your Civilization in the knowledge of Warrior Code.
 		Prerequisites: ~civ2_district_capital_bronze
 	Valued:
-		Cost: 2000
+		Cost: 500
 	RenderSprites:
 		Image: civ2_advance_warriorcode
 
@@ -1963,7 +1994,7 @@ CIV2_ERA_CLASSIC:
 	Tooltip:
 		Name: Classic Era
 	Valued:
-		Cost: 5000
+		Cost: 1000
 	Buildable:
 		BuildPaletteOrder: 40
 		Prerequisites: ~civ2_district_capital_bronze, civ2_advance_construction, civ2_advance_mathematics, civ2_advance_warriorcode
@@ -1988,7 +2019,7 @@ CIV2_ADVANCE_INVENTION:
 		Description: Advances your Civilization in the knowledge of Invention.
 		Prerequisites: ~civ2_era_classic
 	Valued:
-		Cost: 2000
+		Cost: 1000
 	RenderSprites:
 		Image: civ2_advance_invention
 
@@ -2003,7 +2034,7 @@ CIV2_ADVANCE_METALLURGY:
 		Description: Advances your Civilization in the knowledge of Metallurgy.
 		Prerequisites: ~civ2_era_classic
 	Valued:
-		Cost: 2000
+		Cost: 1000
 	RenderSprites:
 		Image: civ2_advance_metallurgy
 
@@ -2018,7 +2049,7 @@ CIV2_ADVANCE_NAVIGATION:
 		Description: Advances your Civilization in the knowledge of Navigation.
 		Prerequisites: ~civ2_era_classic
 	Valued:
-		Cost: 2000
+		Cost: 1000
 	RenderSprites:
 		Image: civ2_advance_navigation
 
@@ -2027,7 +2058,7 @@ CIV2_ERA_MEDIEVAL:
 	Tooltip:
 		Name: Medieval Era
 	Valued:
-		Cost: 5000
+		Cost: 2000
 	Buildable:
 		BuildPaletteOrder: 55
 		Prerequisites: ~civ2_era_classic, civ2_advance_invention, civ2_advance_metallurgy, civ2_advance_navigation
@@ -2052,7 +2083,7 @@ CIV2_ADVANCE_ELECTRICITY:
 		Description: Advances your Civilization in the knowledge of Electricity.
 		Prerequisites: ~civ2_era_medieval
 	Valued:
-		Cost: 2000
+		Cost: 1500
 	RenderSprites:
 		Image: civ2_advance_electricity
 
@@ -2067,7 +2098,7 @@ CIV2_ADVANCE_STEAMENGINE:
 		Description: Advances your Civilization in the knowledge of Steam Engines.
 		Prerequisites: ~civ2_era_medieval
 	Valued:
-		Cost: 2000
+		Cost: 1500
 	RenderSprites:
 		Image: civ2_advance_steamengine
 
@@ -2082,7 +2113,7 @@ CIV2_ADVANCE_STEEL:
 		Description: Advances your Civilization in the knowledge of Steel.
 		Prerequisites: ~civ2_era_medieval
 	Valued:
-		Cost: 2000
+		Cost: 1500
 	RenderSprites:
 		Image: civ2_advance_steel
 
@@ -2091,7 +2122,7 @@ CIV2_ERA_INDUSTRIAL:
 	Tooltip:
 		Name: Industrial Era
 	Valued:
-		Cost: 5000
+		Cost: 2500
 	Buildable:
 		BuildPaletteOrder: 90
 		Prerequisites: ~civ2_era_medieval, civ2_advance_electricity, civ2_advance_steamengine, civ2_advance_steel
@@ -2158,7 +2189,7 @@ CIV2_ERA_MODERN:
 		Cost: 5000
 	Buildable:
 		BuildPaletteOrder: 120
-		# Prerequisites: ~civ2_era_industrial, civ2_advance_electronics, civ2_advance_plastics, civ2_advance_robotics
+		Prerequisites: ~civ2_era_industrial, civ2_advance_electronics, civ2_advance_plastics, civ2_advance_robotics
 		Queue: Addons
 		Description: Moves your Civilization into the Modern era.
 		Icon: icon
