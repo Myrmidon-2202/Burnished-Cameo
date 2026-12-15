@@ -37,7 +37,7 @@ World:
 	Building:
 		BuildSounds: wormdrill.wav
 	SpawnActorsOnSell:
-		ActorTypes: wormuzi
+		ActorTypes: civ2_warrior
 	MustBeDestroyed:
 		RequiredForShortGame: true
 	ActorLostNotification:
@@ -159,7 +159,7 @@ CIV2_DISTRICT_CAPITAL_BRONZE:
 	Valued:
 		Cost: 2000
 	Tooltip:
-		Name: Capital District [Bronze]
+		Name: Capital District
 	ProvidesPrerequisite:
 		Prerequisite: civ2_district_capital_bronze
 	Building:
@@ -187,8 +187,6 @@ CIV2_DISTRICT_CAPITAL_BRONZE:
 		Amount: 10
 	WithBuildingBib:
 		Palette: ra_temperat
-	SpawnActorsOnSell:
-		ActorTypes: wormuzi
 	ScalePowerWithHealth:
 	BaseBuilding:
 	BaseProvider:
@@ -303,7 +301,7 @@ CIV2_DISTRICT_HOUSING_BRONZE:
 	Valued:
 		Cost: 500
 	Tooltip:
-		Name: Housing District [Bronze]
+		Name: Housing District
 	ProvidesPrerequisite:
 		Prerequisite: civ2_district_housing_bronze
 	Buildable:
@@ -344,7 +342,7 @@ CIV2_DISTRICT_HOUSING_BRONZE:
 		Sequence: civ2_district_housing_classic
 		RequiresCondition: civ2_era_classic && !civ2_era_medieval
 	PowerMultiplier@classic:
-		Modifier: 200
+		Modifier: 250
 		RequiresCondition: civ2_era_classic && !civ2_era_medieval
 	DamageMultiplier@classic:
 		Modifier: 66
@@ -358,7 +356,7 @@ CIV2_DISTRICT_HOUSING_BRONZE:
 		Sequence: civ2_district_housing_medieval
 		RequiresCondition: civ2_era_medieval && !civ2_era_industrial
 	PowerMultiplier@medieval:
-		Modifier: 200
+		Modifier: 300
 		RequiresCondition: civ2_era_medieval && !civ2_era_industrial
 	DamageMultiplier@medieval:
 		Modifier: 66
@@ -372,7 +370,7 @@ CIV2_DISTRICT_HOUSING_BRONZE:
 		Sequence: civ2_district_housing_industrial
 		RequiresCondition: civ2_era_industrial && !civ2_era_modern
 	PowerMultiplier@industrial:
-		Modifier: 200
+		Modifier: 350
 		RequiresCondition: civ2_era_industrial && !civ2_era_modern
 	DamageMultiplier@industrial:
 		Modifier: 66
@@ -386,7 +384,7 @@ CIV2_DISTRICT_HOUSING_BRONZE:
 		Sequence: civ2_district_housing_modern
 		RequiresCondition: civ2_era_modern
 	PowerMultiplier@modern:
-		Modifier: 200
+		Modifier: 400
 		RequiresCondition: civ2_era_modern
 	DamageMultiplier@modern:
 		Modifier: 66
@@ -439,7 +437,7 @@ CIV2_DISTRICT_RESOURCE_BRONZE:
 	Valued:
 		Cost: 1500
 	Tooltip:
-		Name: Resource District [Bronze]
+		Name: Resource District
 	ProvidesPrerequisite:
 		Prerequisite: civ2_district_resource_bronze
 	Buildable:
@@ -589,7 +587,7 @@ CIV2_DISTRICT_PRODUCTION_BRONZE:
 	Valued:
 		Cost: 500
 	Tooltip:
-		Name: Production District [Bronze]
+		Name: Production District
 	ProvidesPrerequisite:
 		Prerequisite: barracks
 	Buildable:
@@ -948,7 +946,72 @@ CIV2_AA_DISTRICT:
 		VoiceSet: humanguardtowervoice
 	RenderSprites:
 
-
+civ2_nuke_silo:
+	Inherits: ^BaseBuilding
+	Inherits@shape: ^2x1Shape
+	Inherits@SW: ^PrimarySuperweapon
+	Inherits@sell: ^RASovietSpawnActorsOnSell
+	RenderSprites:
+	Valued:
+		Cost: 5000
+	Power:
+		Amount: -200
+	Tooltip:
+		Name: Missile Silo
+	Buildable:
+		# Prerequisites: ~civ2_district_capital_bronze, ~civ2_era_modern
+		Queue: Defence, RADefence
+		Description: actor-mslo.description
+	Building:
+		Footprint: x
+		Dimensions: 1,1
+		BuildSounds: placbldg.aud, build5.aud
+	NukePowerCA:
+		OrderName: NukePowerInfoOrder
+		AllowMultiple: True
+		PauseOnCondition: disabled
+		Prerequisites:
+			1: ~techlevel.superweapons
+		Cursor: nuke
+		Icons:
+			1: abomb
+		ChargeInterval: 10500
+		Names:
+			1: power-nuke.raname
+		Descriptions:
+			1: power-nuke.description
+		SelectTargetSpeechNotification: SelectTarget
+		SelectTargetTextNotification: Select target.
+		InsufficientPowerSpeechNotification: InsufficientPower
+		EndChargeSpeechNotification: NuclearWeaponAvailable
+		EndChargeTextNotification: Nuclear Missile ready.
+		LaunchSpeechNotification: NuclearWeaponLaunched
+		LaunchTextNotification: Warning: Nuclear Missile launched.
+		IncomingSpeechNotification: NuclearWarheadApproaching
+		IncomingTextNotification: Warning: Nuclear Missile launched.
+		MissileWeapons:
+			1: raatomic
+		MissileDelay: 5
+		SpawnOffset: 1c0,427,0
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+		DisplayBeacon: True
+		DisplayRadarPing: True
+		BeaconPosters:
+			1: atomic
+		CameraRange: 10000
+		CameraRemoveDelay: 125
+		CircleRanges:
+			1: 10000
+		ArrowSequence: arrow
+		ClockSequence: clocklarge
+		CircleSequence: circles
+		SupportPowerPaletteOrder: 70
+		MissileImage: raatomic
+		BeaconActor: BLASTRADIUS.atomic
+	WithSupportPowerActivationAnimation:
+		RequiresCondition: !build-incomplete
+	ProvidesPrerequisite@swlimit:
+		Prerequisite: abomb
 ####################################################################################################
 #		UNIT CIV2
 ####################################################################################################
@@ -965,11 +1028,11 @@ CIV2_MCV:
 		Name: Settler [MCV]
 	Buildable:
 		BuildPaletteOrder: 100
-		Prerequisites: ~wweap, anyhq, ~techlevel.medium
+		Prerequisites:
 		Queue: Infantry.CIV2
 		BuildDuration: 3750
 		BuildDurationModifier: 40
-		Description: Deploys into another Construction Yard.\n  Unarmed
+		Description: Deploys into another Capital District.\n  Unarmed
 	Selectable:
 		DecorationBounds: 1536, 1536
 	Mobile:
@@ -995,8 +1058,6 @@ CIV2_MCV:
 	SelectionDecorations:
 	Voiced:
 		VoiceSet: voiceWorm
-	ProvidesPrerequisite@factiongdi:
-		Prerequisite: mmworms
 
 civ2_minecart:
 	Inherits: ^Tank
@@ -1045,12 +1106,20 @@ civ2_caravan:
 	Inherits: ^civ2_base_unit
 	Buildable:
 		BuildPaletteOrder: 10
-		Description: Basic Melee Infantry. Slow but can take some damage.
+		Description: Heals nearby Infantry.
 		BuildDuration: 150
 	Valued:
-		Cost: 500
+		Cost: 700
 	Tooltip:
 		Name: Caravan
+	ProximityExternalCondition@PROPAGANDA:
+		Range: 6c0
+		Condition: propaganda
+		RequiresCondition: !disabled && !lowpower
+	WithRangeCircle:
+		Range: 6c0
+		Type: propaganda
+		RequiresCondition: !disabled
 
 civ2_explorer:
 	Inherits: ^civ2_base_unit
@@ -1391,6 +1460,8 @@ civ2_mechinf:
 		BuildDuration: 150
 	Armament:
 		Weapon: M60mg
+	Armament@AA:
+		Weapon: RA2GIRocketsG
 	Valued:
 		Cost: 700
 	Tooltip:
@@ -1768,6 +1839,12 @@ civ2_stealthfighter:
 	Buildable:
 		BuildPaletteOrder: 40
 		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
+	Cloak:
+		InitialDelay: 15
+		CloakDelay: 90
+		UncloakOn: Damage
+		PauseOnCondition: cloak-force-disabled || base-reveal || disabled
+		IsPlayerPalette: true
 
 civ2_stealthbomber:
 	Inherits: civ2_bomber
@@ -1778,6 +1855,12 @@ civ2_stealthbomber:
 	Buildable:
 		BuildPaletteOrder: 40
 		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
+	Cloak:
+		InitialDelay: 15
+		CloakDelay: 90
+		UncloakOn: Damage
+		PauseOnCondition: cloak-force-disabled || base-reveal || disabled
+		IsPlayerPalette: true
 ####################################################################################################
 #		NAVAL
 ####################################################################################################
@@ -1792,6 +1875,10 @@ civ2_trireme:
 		Prerequisites: ~civ2_naval_district, ~!civ2_era_classic
 		Queue: Naval.CIV2
 		Description: actor-wc2_human_elven_destroyer.description
+	Valued:
+		Cost: 200
+	Health:
+		HP: 32000
 	Tooltip:
 		Name: Trireme
 	Turreted:
@@ -1814,6 +1901,8 @@ civ2_caravel:
 		Prerequisites: ~civ2_naval_district, ~civ2_era_classic, ~!civ2_era_medieval
 	Valued:
 		Cost: 400
+	Health:
+		HP: 45000
 	Tooltip:
 		Name: Caravel
 
@@ -1824,6 +1913,8 @@ civ2_galleon:
 		Prerequisites: ~civ2_naval_district, ~civ2_era_classic, ~!civ2_era_medieval
 	Valued:
 		Cost: 400
+	Health:
+		HP: 50000
 	Tooltip:
 		Name: Galleon
 
@@ -1834,6 +1925,8 @@ civ2_frigate:
 		Prerequisites: ~civ2_naval_district, ~civ2_era_medieval, ~!civ2_era_industrial
 	Valued:
 		Cost: 500
+	Health:
+		HP: 55000
 	Tooltip:
 		Name: Frigate
 
@@ -1844,6 +1937,8 @@ civ2_ironclad:
 		Prerequisites: ~civ2_naval_district, ~civ2_era_industrial, ~!civ2_era_modern
 	Valued:
 		Cost: 600
+	Health:
+		HP: 70000
 	Tooltip:
 		Name: Iron Clad
 
@@ -1854,6 +1949,8 @@ civ2_destroyer:
 		Prerequisites: ~civ2_naval_district, ~civ2_era_modern
 	Valued:
 		Cost: 800
+	Health:
+		HP: 80000
 	Tooltip:
 		Name: Destroyer
 
@@ -1864,6 +1961,8 @@ civ2_cruiser:
 		Prerequisites: ~civ2_naval_district, ~civ2_era_industrial, ~!civ2_era_modern
 	Valued:
 		Cost: 600
+	Health:
+		HP: 85000
 	Tooltip:
 		Name: Cruiser
 
@@ -1874,6 +1973,8 @@ civ2_aegiscruiser:
 		Prerequisites: ~civ2_naval_district, ~civ2_era_modern
 	Valued:
 		Cost: 700
+	Health:
+		HP: 95000
 	Tooltip:
 		Name: Aegis Cruiser
 
@@ -1884,8 +1985,17 @@ civ2_battleship:
 		Prerequisites: ~civ2_naval_district, ~civ2_era_modern
 	Valued:
 		Cost: 800
+	Health:
+		HP: 120000
 	Tooltip:
 		Name: Battleship
+	Turreted:
+		TurnSpeed: 28
+		Offset: 512,0,0
+	Armament@PRIMARY:
+		Weapon: wc2heavyshipFire
+		LocalOffset: 208,0,48
+		MuzzleSequence: muzzle
 
 civ2_submarine:
 	Inherits: civ2_trireme
@@ -1894,8 +2004,22 @@ civ2_submarine:
 		Prerequisites: ~civ2_naval_district, ~civ2_era_modern
 	Valued:
 		Cost: 1000
+	Health:
+		HP: 45000
 	Tooltip:
 		Name: Submarine
+	DetectCloaked:
+		DetectionTypes: Underwater
+		Range: 4c0
+	RenderDetectionCircle:
+	Selectable:
+		DecorationBounds: 1536, 1536
+	Cloak:
+		InitialDelay: 15
+		CloakDelay: 90
+		UncloakOn: Damage
+		PauseOnCondition: cloak-force-disabled || base-reveal || disabled
+		IsPlayerPalette: true
 
 civ2_carrier:
 	Inherits: civ2_trireme
@@ -1904,16 +2028,21 @@ civ2_carrier:
 		Prerequisites: ~civ2_naval_district, ~civ2_era_modern
 	Valued:
 		Cost: 1200
+	Health:
+		HP: 200000
 	Tooltip:
 		Name: Carrier
 
 civ2_transport:
-	Inherits: civ2_trireme
+	Inherits@WC2Ship: ^WC2Ship
+	Inherits@WC2Template: ^wc2_transport
 	Buildable:
 		BuildPaletteOrder: 120
-		Prerequisites: ~civ2_naval_district, ~civ2_era_industrial
+		# Prerequisites: ~civ2_naval_district, ~civ2_era_industrial
 	Valued:
 		Cost: 300
+	Health:
+		HP: 50000
 	Tooltip:
 		Name: Transport
 
@@ -1921,11 +2050,32 @@ civ2_cruisemsl:
 	Inherits: civ2_trireme
 	Buildable:
 		BuildPaletteOrder: 120
-		Prerequisites: ~civ2_naval_district, ~civ2_era_modern, disabled
+		# Prerequisites: ~civ2_naval_district, ~civ2_era_modern, disabled
 	Valued:
 		Cost: 500
+	Health:
+		HP: 20000
 	Tooltip:
 		Name: Cruise Missile
+	FireWarheadsOnDeathCA@bomb:
+		Weapon: MiniNuke
+		DamageSource: Killer
+		RequiresCondition: !disabled
+	AttackFrontal:
+		FacingTolerance: 512
+	Armament@PRIMARY:
+		Weapon: DemoTruckTargeting
+	AutoTarget:
+		InitialStance: Defend
+		InitialStanceAI: AttackAnything
+		ScanRadius: 10
+	GrantConditionOnAttack:
+		Condition: triggered
+	GrantConditionOnDeploy:
+		DeployedCondition: triggered
+		PauseOnCondition: disabled
+		ExclusiveDeploy: true
+		DeployType: Detonate
 ####################################################################################################
 #		UPGRADES
 ####################################################################################################
