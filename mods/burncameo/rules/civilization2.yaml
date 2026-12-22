@@ -35,7 +35,7 @@ World:
 	OwnerLostAction:
 		Action: Kill
 	Building:
-		BuildSounds: wormdrill.wav
+		BuildSounds: a_civ2_construction.wav
 	SpawnActorsOnSell:
 		ActorTypes: civ2_warrior
 	MustBeDestroyed:
@@ -200,6 +200,8 @@ CIV2_DISTRICT_CAPITAL_BRONZE:
 		Prerequisite: mmciv
 	WithSpriteBody:
 		RequiresCondition: !civ2_era_classic && !civ2_era_medieval
+	Voiced:
+		VoiceSet: civ2_capital_district_voice
 
 	# Classic Capital Upgrade
 	GrantConditionOnPrerequisite@classic:
@@ -260,7 +262,7 @@ CIV2_DISTRICT_CAPITAL_BRONZE:
 CIV2_DISTRICT_CAPITAL_CLASSIC:
 	Inherits@CIV2_DISTRICT_CAPITAL_BRONZE: CIV2_DISTRICT_CAPITAL_BRONZE
 	Tooltip:
-		Name: Capital District [Classic]
+		Name: Capital District
 	# Buildable:
 	# 	Prerequisites: ~civ2_district_capital_bronze, ~civ2_era_classic
 	# 	Description: Main district, produces districts and research.
@@ -268,7 +270,7 @@ CIV2_DISTRICT_CAPITAL_CLASSIC:
 CIV2_DISTRICT_CAPITAL_MEDIEVAL:
 	Inherits@CIV2_DISTRICT_CAPITAL_CLASSIC: CIV2_DISTRICT_CAPITAL_CLASSIC
 	Tooltip:
-		Name: Capital District [Medieval]
+		Name: Capital District
 	# Buildable:
 	# 	Prerequisites: ~civ2_district_capital_bronze, ~civ2_era_classic
 	# 	Description: Main district, produces districts and research.
@@ -276,7 +278,7 @@ CIV2_DISTRICT_CAPITAL_MEDIEVAL:
 CIV2_DISTRICT_CAPITAL_INDUSTRIAL:
 	Inherits@CIV2_DISTRICT_CAPITAL_MEDIEVAL: CIV2_DISTRICT_CAPITAL_MEDIEVAL
 	Tooltip:
-		Name: Capital District [Industrial]
+		Name: Capital District
 	# Buildable:
 	# 	Prerequisites: ~civ2_era_industrial, ~!civ2_era_modern
 	# 	Description: Provides housing (power)
@@ -284,7 +286,7 @@ CIV2_DISTRICT_CAPITAL_INDUSTRIAL:
 CIV2_DISTRICT_CAPTIAL_MODERN:
 	Inherits@CIV2_DISTRICT_CAPITAL_INDUSTRIAL: CIV2_DISTRICT_CAPITAL_INDUSTRIAL
 	Tooltip:
-		Name: Capital District [Modern]
+		Name: Capital District
 	# Buildable:
 	# 	Prerequisites: ~civ2_era_modern
 	# 	Description: Provides housing (power)
@@ -327,6 +329,8 @@ CIV2_DISTRICT_HOUSING_BRONZE:
 	ScalePowerWithHealth:
 	WithBuildingBib:
 		Palette: ra_temperat
+	Voiced:
+		VoiceSet: civ2_housing_district_voice
 	#WithIdleOverlay@BARREL:
 	#	Sequence: barrel-overlay
 	#WithIdleOverlay@BARREL2:
@@ -393,7 +397,7 @@ CIV2_DISTRICT_HOUSING_BRONZE:
 CIV2_DISTRICT_HOUSING_CLASSIC:
 	Inherits@CIV2_DISTRICT_HOUSING_BRONZE: CIV2_DISTRICT_HOUSING_BRONZE
 	Tooltip:
-		Name: Housing District [Classic]
+		Name: Housing District
 	Buildable:
 		Prerequisites: ~civ2_era_classic, ~!civ2_era_medieval
 		Description: Provides housing (power) and Researches.
@@ -401,7 +405,7 @@ CIV2_DISTRICT_HOUSING_CLASSIC:
 CIV2_DISTRICT_HOUSING_MEDIEVAL:
 	Inherits@CIV2_DISTRICT_HOUSING_CLASSIC: CIV2_DISTRICT_HOUSING_CLASSIC
 	Tooltip:
-		Name: Housing District [Medieval]
+		Name: Housing District
 	Buildable:
 		Prerequisites: ~civ2_era_medieval, ~!civ2_era_industrial
 		Description: Provides housing (power) and Researches.
@@ -409,7 +413,7 @@ CIV2_DISTRICT_HOUSING_MEDIEVAL:
 CIV2_DISTRICT_HOUSING_INDUSTRIAL:
 	Inherits@CIV2_DISTRICT_HOUSING_MEDIEVAL: CIV2_DISTRICT_HOUSING_MEDIEVAL
 	Tooltip:
-		Name: Housing District [Industrial]
+		Name: Housing District
 	Buildable:
 		Prerequisites: ~civ2_era_industrial, ~!civ2_era_modern
 		Description: Provides housing (power) and Researches.
@@ -417,7 +421,7 @@ CIV2_DISTRICT_HOUSING_INDUSTRIAL:
 CIV2_DISTRICT_HOUSING_MODERN:
 	Inherits@CIV2_DISTRICT_HOUSING_INDUSTRIAL: CIV2_DISTRICT_HOUSING_INDUSTRIAL
 	Tooltip:
-		Name: Housing District [Modern]
+		Name: Housing District
 	Buildable:
 		Prerequisites: ~civ2_era_modern
 		Description: Provides housing (power) and Researches.
@@ -478,6 +482,8 @@ CIV2_DISTRICT_RESOURCE_BRONZE:
 		Amount: -40
 	ProvidesPrerequisite@buildingname:
 	SelectionDecorations:
+	Voiced:
+		VoiceSet: civ2_resource_district_voice
 	# WithResourceStoragePipsDecoration:
 	# 	Position: BottomLeft
 	# 	RequiresSelection: true
@@ -544,7 +550,7 @@ CIV2_DISTRICT_RESOURCE_BRONZE:
 CIV2_DISTRICT_RESOURCE_CLASSIC:
 	Inherits@CIV2_DISTRICT_RESOURCE_BRONZE: CIV2_DISTRICT_RESOURCE_BRONZE
 	Tooltip:
-		Name: Resource District [Classic]
+		Name: Resource District
 	Buildable:
 		Prerequisites: ~civ2_era_classic, ~!civ2_era_medieval
 		Description: Processes raw Tiberium\ninto useable resources
@@ -552,7 +558,7 @@ CIV2_DISTRICT_RESOURCE_CLASSIC:
 CIV2_DISTRICT_RESOURCE_MEDIEVAL:
 	Inherits@CIV2_DISTRICT_RESOURCE_CLASSIC: CIV2_DISTRICT_RESOURCE_CLASSIC
 	Tooltip:
-		Name: Resource District [Medieval]
+		Name: Resource District
 	Buildable:
 		Prerequisites: ~civ2_era_medieval, ~!civ2_era_industrial
 		Description: Processes raw Tiberium\ninto useable resources
@@ -560,7 +566,7 @@ CIV2_DISTRICT_RESOURCE_MEDIEVAL:
 CIV2_DISTRICT_RESOURCE_INDUSTRIAL:
 	Inherits@CIV2_DISTRICT_RESOURCE_MEDIEVAL: CIV2_DISTRICT_RESOURCE_MEDIEVAL
 	Tooltip:
-		Name: Resource District [Industrial]
+		Name: Resource District
 	Buildable:
 		Prerequisites: ~civ2_era_industrial, ~!civ2_era_modern
 		Description: Provides housing (power)
@@ -568,7 +574,7 @@ CIV2_DISTRICT_RESOURCE_INDUSTRIAL:
 CIV2_DISTRICT_RESOURCE_MODERN:
 	Inherits@CIV2_DISTRICT_RESOURCE_INDUSTRIAL: CIV2_DISTRICT_RESOURCE_INDUSTRIAL
 	Tooltip:
-		Name: Resource District [Modern]
+		Name: Resource District
 	Buildable:
 		Prerequisites: ~civ2_era_modern
 		Description: Provides housing (power)
@@ -632,14 +638,14 @@ CIV2_DISTRICT_PRODUCTION_BRONZE:
 	Exit@2:
 		SpawnOffset: 1500,1500,0
 		ExitCell: 3,3
-	Power:
-		Amount: -20
 	ProvidesPrerequisite@buildingname:
 	Selectable:
 		Bounds: 2048, 2048
 	SelectionDecorations:
 	WithSpriteBody:
 		RequiresCondition: !civ2_era_classic
+	Voiced:
+		VoiceSet: civ2productiondistrictvoice
 
 	# Classic Resource Upgrade
 	GrantConditionOnPrerequisite@classic:
@@ -700,7 +706,7 @@ CIV2_DISTRICT_PRODUCTION_BRONZE:
 CIV2_DISTRICT_PRODUCTION_CLASSIC:
 	Inherits@CIV2_DISTRICT_PRODUCTION_BRONZE: CIV2_DISTRICT_PRODUCTION_BRONZE
 	Tooltip:
-		Name: Production District [Classic]
+		Name: Production District
 	Buildable:
 		Prerequisites: ~civ2_era_classic, ~!civ2_era_medieval
 		Description: Trains infantry
@@ -708,7 +714,7 @@ CIV2_DISTRICT_PRODUCTION_CLASSIC:
 CIV2_DISTRICT_PRODUCTION_MEDIEVAL:
 	Inherits@CIV2_DISTRICT_PRODUCTION_CLASSIC: CIV2_DISTRICT_PRODUCTION_CLASSIC
 	Tooltip:
-		Name: Production District [Medieval]
+		Name: Production District
 	Buildable:
 		Prerequisites: ~civ2_era_medieval, ~!civ2_era_industrial
 		Description: Trains infantry
@@ -716,7 +722,7 @@ CIV2_DISTRICT_PRODUCTION_MEDIEVAL:
 CIV2_DISTRICT_PRODUCTION_INDUSTRIAL:
 	Inherits@CIV2_DISTRICT_PRODUCTION_MEDIEVAL: CIV2_DISTRICT_PRODUCTION_MEDIEVAL
 	Tooltip:
-		Name: Production District [Industrial]
+		Name: Production District
 	Buildable:
 		Prerequisites: ~civ2_era_industrial, ~!civ2_era_modern
 		Description: Provides housing (power)
@@ -724,7 +730,7 @@ CIV2_DISTRICT_PRODUCTION_INDUSTRIAL:
 CIV2_DISTRICT_PRODUCTION_MODERN:
 	Inherits@CIV2_DISTRICT_PRODUCTION_INDUSTRIAL: CIV2_DISTRICT_PRODUCTION_INDUSTRIAL
 	Tooltip:
-		Name: Production District [Modern]
+		Name: Production District
 	Buildable:
 		Prerequisites: ~civ2_era_modern
 		Description: Provides housing (power)
@@ -770,6 +776,8 @@ CIV2_NAVAL_DISTRICT:
 	Targetable:
 		TargetTypes: Ground, Water, C4, Structure
 	RenderSprites:
+	Voiced:
+		VoiceSet: civ2_naval_district_voice
 		# PlayerPalette: raplayer
 	WithDeathAnimation:
 		# DeathSequencePalette: raplayer
@@ -816,6 +824,93 @@ CIV2_AIR_DISTRICT:
 		# PlayerPalette: raplayer
 	WithDeathAnimation:
 		# DeathSequencePalette: raplayer
+	AirstrikePower@parabombs:
+		OrderName: Parabombs
+		Prerequisites:
+			1: ~techlevel.superweapons
+		Icons:
+			1: airstrike
+		ChargeInterval: 7500
+		Names:
+			1: power-parabombs.name
+		Descriptions:
+			1: power-parabombs.description
+		SelectTargetSpeechNotification: SelectTarget
+		CameraActor: camera
+		CameraRemoveDelay: 150
+		UnitTypes:
+			1: badr.bomber
+		QuantizedFacings: 16
+		DisplayBeacon: true
+		BeaconPosters:
+			1: airstrike
+		SquadSizes:
+			1: 3
+		SquadOffset: 1792,1792,0
+		ArrowSequence: arrow
+		ClockSequence: clock
+		CircleSequence: circles
+		#UseDirectionalTarget: True
+		DirectionArrowAnimation: airstrikedirection
+		SupportPowerPaletteOrder: 40
+		DisplayTimerRelationships: Ally, Neutral, Enemy
+	ParatroopersPower@paratroopers:
+		OrderName: Civ2Paratroopers
+		Prerequisites:
+			1: 
+			2: upfirerocketsoldier, up_conscription
+			3: upmortarsoldier, up_conscription
+			4: upcyberdog, up_conscription
+		Icons:
+			1: paratroopers
+			2: paratroopers
+			3: paratroopers
+			4: paratroopers
+		Names:
+			1: power-paratroopers.name
+			2: power-paratroopers.name
+			3: power-paratroopers.name
+			4: power-paratroopers.name
+		ChargeInterval: 8000
+		Descriptions:
+			1: power-paratroopers.description
+			2: power-paratroopers.description
+			3: power-paratroopers.description
+			4: power-paratroopers.description
+		DropItems:
+			1: civ2_paratroopers
+			2: dog, rare1, rae2, rare3, rae4, shok, e3flamer, dog, rare1, rae2, rare3, rae4, shok, e3flamer, dog, rare1, rae2, rare3, rae4, shok, e3flamer
+			3: dog, rare1, rae2, rare3, rae4, shok, e3flamer, mortarsoldier, dog, rare1, rae2, rare3, rae4, shok, e3flamer, mortarsoldier, dog, rare1, rae2, rare3, rae4, shok, e3flamer, mortarsoldier
+			4: cyberdog, rare1, rae2, rare3, rae4, shok, e3flamer, mortarsoldier, cyberdog, rare1, rae2, rare3, rae4, shok, e3flamer, mortarsoldier, cyberdog, rare1, rae2, rare3, rae4, shok, e3flamer, mortarsoldier
+		SelectTargetSpeechNotification: SelectTarget
+		AllowImpassableCells: false
+		QuantizedFacings: 16
+		CameraActor: camera.paradrop
+		DisplayBeacon: true
+		BeaconPosters:
+			1: pinficon
+			2: pinficon
+			3: pinficon
+			4: pinficon
+		ArrowSequence: arrow
+		ClockSequence: clocklarge
+		CircleSequence: circles
+		#UseDirectionalTarget: True
+		DirectionArrowAnimation: airstrikedirection
+		UnitTypes:
+			1: badr.soviet
+			2: badr.soviet
+			3: badr.soviet
+			4: badr.soviet
+		SquadSizes:
+			1: 3
+			2: 4
+			3: 5
+			4: 6
+		SquadOffset: 1792,1792,0
+	SupportPowerChargeBar:
+	Voiced:
+		VoiceSet: sc2kairportvoice
 
 ####################################################################################################
 #		DEFENSE CIV2
@@ -877,11 +972,13 @@ CIV2_GUARD_DISTRICT:
 	WithMuzzleOverlay:
 	WithDeathAnimation:
 	Power:
-		Amount: 0
+		Amount: -25
 	WithMakeAnimation:
 	Voiced:
 		VoiceSet: humanguardtowervoice
 	RenderSprites:
+	Voiced:
+		VoiceSet: civ2_guard_district_voice
 
 CIV2_AA_DISTRICT:
 	Inherits: ^Civ2Building
@@ -940,7 +1037,7 @@ CIV2_AA_DISTRICT:
 	WithMuzzleOverlay:
 	WithDeathAnimation:
 	Power:
-		Amount: 0
+		Amount: -30
 	WithMakeAnimation:
 	Voiced:
 		VoiceSet: humanguardtowervoice
@@ -959,7 +1056,7 @@ civ2_nuke_silo:
 	Tooltip:
 		Name: Missile Silo
 	Buildable:
-		# Prerequisites: ~civ2_district_capital_bronze, ~civ2_era_modern
+		Prerequisites: ~civ2_district_capital_bronze, ~civ2_era_modern
 		Queue: Defence, RADefence
 		Description: actor-mslo.description
 	Building:
@@ -1012,6 +1109,8 @@ civ2_nuke_silo:
 		RequiresCondition: !build-incomplete
 	ProvidesPrerequisite@swlimit:
 		Prerequisite: abomb
+	Voiced:
+		VoiceSet: civ2_nuclear_missile_voice
 ####################################################################################################
 #		UNIT CIV2
 ####################################################################################################
@@ -1040,6 +1139,8 @@ CIV2_MCV:
 		Locomotor: heavywheeled
 	Health:
 		HP: 120000
+	Power:
+		Amount: 0
 	Repairable:
 		HpPerStep: 2182
 	Armor:
@@ -1087,6 +1188,8 @@ civ2_minecart:
 		Speed: 85
 	Health:
 		HP: 62500
+	Power:
+		Amount: -10
 	Repairable:
 		HpPerStep: 2537
 	Armor:
@@ -1110,6 +1213,8 @@ civ2_caravan:
 		BuildDuration: 150
 	Valued:
 		Cost: 700
+	Power:
+		Amount: -10
 	Tooltip:
 		Name: Caravan
 	ProximityExternalCondition@PROPAGANDA:
@@ -1125,7 +1230,7 @@ civ2_explorer:
 	Inherits: ^civ2_base_unit
 	Buildable:
 		BuildPaletteOrder: 10
-		Prerequisites: ~civ2_district_production_bronze
+		Prerequisites: 
 		Description: Scout unit, very fast.
 		BuildDuration: 50
 	-Armament:
@@ -1144,7 +1249,7 @@ civ2_warrior:
 		Name: Warrior
 	Buildable:
 		BuildPaletteOrder: 10
-		Prerequisites: ~civ2_district_production_bronze, ~!civ2_era_classic
+		Prerequisites: ~!civ2_era_classic
 		Description: Basic Melee Infantry. Slow but can take some damage.
 		BuildDuration: 150
 		# BuildDurationModifier: 100
@@ -1156,7 +1261,7 @@ civ2_archer:
 	Tooltip:
 		Name: Archer
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~!civ2_era_classic
+		Prerequisites: ~!civ2_era_classic
 		Description: Basic Ranged Infantry.
 		BuildDuration: 150
 	Armament:
@@ -1168,7 +1273,7 @@ civ2_archer:
 civ2_phalanx:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic, ~!civ2_era_medieval
+		Prerequisites: ~civ2_era_classic, ~!civ2_era_medieval
 		Description: Sturdy Infantry, good vs ground.
 		BuildDuration: 150
 	Valued:
@@ -1179,7 +1284,7 @@ civ2_phalanx:
 civ2_legion:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic, ~!civ2_era_medieval
+		Prerequisites: ~civ2_era_classic, ~!civ2_era_medieval
 		Description: Heavy Infantry, good vs ground.
 		BuildDuration: 150
 	Valued:
@@ -1190,8 +1295,8 @@ civ2_legion:
 civ2_pikeman:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_medieval, ~!civ2_era_modern
-		Description: Anti Calvary Infantry.
+		Prerequisites: ~civ2_era_medieval, ~!civ2_era_modern
+		Description: Anti Cavalry Infantry.
 		BuildDuration: 150
 	Valued:
 		Cost: 400
@@ -1201,7 +1306,7 @@ civ2_pikeman:
 civ2_musketeers:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_industrial, ~!civ2_era_modern
+		Prerequisites: ~civ2_era_industrial, ~!civ2_era_modern
 		Description: Early Ranged Infantry.
 		BuildDuration: 150
 	Armament@PRIMARY: ##########
@@ -1214,24 +1319,28 @@ civ2_musketeers:
 		FacingTolerance: 0
 	Valued:
 		Cost: 500
+	Power:
+		Amount: -10
 	Tooltip:
 		Name: Musketeers
 
 civ2_fanatics:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic, ~!civ2_era_medieval
+		Prerequisites: ~civ2_era_classic, ~!civ2_era_medieval
 		Description: Defensive Infantry.
 		BuildDuration: 150
 	Valued:
 		Cost: 500
 	Tooltip:
 		Name: Fanatics
+	Power:
+		Amount: -10
 
 civ2_partisans:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_medieval,  ~!civ2_era_industrial
+		Prerequisites: ~civ2_era_medieval,  ~!civ2_era_industrial
 		Description: Advanced Defensive Infantry.
 		BuildDuration: 150
 	Valued:
@@ -1242,7 +1351,7 @@ civ2_partisans:
 civ2_alpinetroops:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_industrial
+		Prerequisites:  ~civ2_era_industrial
 		Description: Fast Infantry.
 		BuildDuration: 150
 	Mobile:
@@ -1251,11 +1360,13 @@ civ2_alpinetroops:
 		Cost: 400
 	Tooltip:
 		Name: Alpine Troops
+	Power:
+		Amount: -10
 
 civ2_riflemen:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
+		Prerequisites: ~civ2_era_modern
 		Description: General Infantry.
 		BuildDuration: 150
 	Valued:
@@ -1268,7 +1379,7 @@ civ2_riflemen:
 civ2_marines:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
+		Prerequisites: ~civ2_era_modern
 		Description: Amphibious Infantry.
 		BuildDuration: 150
 	Valued:
@@ -1303,11 +1414,13 @@ civ2_paratroopers:
 		Cost: 600
 	Tooltip:
 		Name: Paratroopers
+	Power:
+		Amount: -20
 	UpdatesPlayerStatistics:
 		AddToArmyValue: true
 	Buildable:
 		BuildPaletteOrder: 20
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
+		Prerequisites: ~civ2_era_industrial
 		Description: Flying Infantry.
 		BuildDuration: 150
 		Queue: Infantry.CIV2
@@ -1318,6 +1431,7 @@ civ2_paratroopers:
 		Voice: Move
 	Health:
 		HP: 17500
+	Passenger:
 #	ChangesHealth@SelfHealing:
 #		Step: 7
 	Armament@PRIMARY:
@@ -1338,6 +1452,9 @@ civ2_paratroopers:
 		IdleSequences: stand
 	RenderSprites:
 		Image: civ2_paratroopers
+	WithShadow:
+		Offset: 43, 128, 0
+		ZOffset: -129
 		# PlayerPalette: playerra2
 	# ReloadDelayMultiplier@upgrade:
 	# 	Modifier: 66
@@ -1354,19 +1471,21 @@ civ2_paratroopers:
 civ2_chariot:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic, ~!civ2_era_medieval
+		Prerequisites: ~civ2_era_classic, ~!civ2_era_medieval
 		Description: Early Mounted Infantry.
 		BuildDuration: 150
 	Valued:
 		Cost: 600
 	Tooltip:
 		Name: Chariot
+	Power:
+		Amount: -10
 
 civ2_elephant:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic, ~!civ2_era_medieval
-		Description: Very strong heavy calvary.
+		Prerequisites: ~civ2_era_classic, ~!civ2_era_medieval
+		Description: Very strong heavy cavalry.
 		BuildDuration: 150
 	Armor:
 		Type: Heavy
@@ -1384,12 +1503,16 @@ civ2_elephant:
 		Cost: 2000
 	Tooltip:
 		Name: Elephant
+	Power:
+		Amount: -40
+	Voiced:
+		VoiceSet: civ2_elephant_voice
 
 civ2_horsemen:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic, ~!civ2_era_medieval
-		Description: Basic calvary.
+		Prerequisites: ~civ2_era_classic, ~!civ2_era_medieval
+		Description: Basic cavalry.
 		BuildDuration: 150
 	Valued:
 		Cost: 300
@@ -1399,11 +1522,16 @@ civ2_horsemen:
 		Name: Horsemen
 	Health:
 		HP: 20000
+	Power:
+		Amount: -10
+	Voiced:
+		VoiceSet: civ2_cavalry_voice
 
 civ2_crusaders:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_medieval, ~!civ2_era_industrial
+		Prerequisites: ~civ2_era_medieval, ~!civ2_era_industrial
+		Description: Better cavalry.
 	Valued:
 		Cost: 400
 	Tooltip:
@@ -1412,11 +1540,16 @@ civ2_crusaders:
 		Speed: 100
 	Health:
 		HP: 25000
+	Power:
+		Amount: -10
+	Voiced:
+		VoiceSet: civ2_cavalry_voice
 
 civ2_knights:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_medieval, ~!civ2_era_industrial 
+		Prerequisites: ~civ2_era_medieval, ~!civ2_era_industrial 
+		Description: Strong cavalry.
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1425,11 +1558,16 @@ civ2_knights:
 		Speed: 120
 	Health:
 		HP: 28000
+	Power:
+		Amount: -10
+	Voiced:
+		VoiceSet: civ2_cavalry_voice
 
 civ2_dragoons:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_medieval, ~!civ2_era_industrial
+		Prerequisites: ~civ2_era_medieval, ~!civ2_era_industrial
+		Description: Best cavalry.
 	Valued:
 		Cost: 600
 	Tooltip:
@@ -1438,24 +1576,33 @@ civ2_dragoons:
 		Speed: 150
 	Health:
 		HP: 32000
+	Power:
+		Amount: -10
+	Voiced:
+		VoiceSet: civ2_cavalry_voice
 
 civ2_calvary:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_industrial
+		Prerequisites: ~civ2_era_industrial
+		Description: Final cavalry.
 	Valued:
 		Cost: 700
 	Tooltip:
-		Name: Calvary
+		Name: Cavalry
 	Mobile:
 		Speed: 180
 	Health:
 		HP: 35000
+	Power:
+		Amount: -10
+	Voiced:
+		VoiceSet: civ2_cavalry_voice
 
 civ2_mechinf:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
+		Prerequisites: ~civ2_era_modern
 		Description: Light anti-infantry.
 		BuildDuration: 150
 	Armament:
@@ -1466,11 +1613,15 @@ civ2_mechinf:
 		Cost: 700
 	Tooltip:
 		Name: Mechanized Infantry
+	Power:
+		Amount: -10
+	Voiced:
+		VoiceSet: civ2_mechinf_voice
 
 civ2_armor:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
+		Prerequisites: ~civ2_era_modern
 		Description: Medium tank.
 		BuildDuration: 150
 	Armament:
@@ -1479,39 +1630,45 @@ civ2_armor:
 		Cost: 900
 	Tooltip:
 		Name: Armor
+	Power:
+		Amount: -10
 
 civ2_catapult:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~!civ2_era_medieval
+		Prerequisites: ~!civ2_era_medieval
 		Description: Early Artillery.
 		BuildDuration: 150
 	AttackFrontal:
 		FacingTolerance: 0
 	Armament:
-		Weapon: catapultfire
+		Weapon: civ2_catapultfire
 	Valued:
 		Cost: 500
 	Tooltip:
 		Name: Catapult
+	Voiced:
+		VoiceSet: civ2_seige_voice
 
 civ2_cannon:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_medieval, ~!civ2_era_industrial
+		Prerequisites: ~civ2_era_medieval, ~!civ2_era_industrial
 		Description: Basic Artillery.
 		BuildDuration: 150
 	Armament:
-		Weapon: wc2lightshipFire
+		Weapon: civ2_wc2lightshipFire
 	Valued:
 		Cost: 800
 	Tooltip:
 		Name: Cannon
+	Voiced:
+		VoiceSet: civ2_seige_voice
 
 civ2_artillery:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_industrial, ~!civ2_era_modern
+		Prerequisites: ~civ2_era_industrial, ~!civ2_era_modern
 		Description: Strong Artillery.
 		BuildDuration: 150
 	Armament:
@@ -1521,11 +1678,15 @@ civ2_artillery:
 		Cost: 1200
 	Tooltip:
 		Name: Artillery
+	Power:
+		Amount: -10
+	Voiced:
+		VoiceSet: civ2_seige_voice
 
 civ2_howitzer:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
+		Prerequisites: ~civ2_era_modern
 		Description: Best Artillery.
 		BuildDuration: 150
 	Armament:
@@ -1534,20 +1695,15 @@ civ2_howitzer:
 		Cost: 1500
 	Tooltip:
 		Name: Howitzer
-
-civ2_nuclearmissile:
-	Inherits: ^civ2_base_unit
-	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern, disabled
-	Valued:
-		Cost: 500
-	Tooltip:
-		Name: Nuclear Missile
+	Power:
+		Amount: -15
+	Voiced:
+		VoiceSet: civ2_seige_voice
 
 civ2_diplomat:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_classic, ~!civ2_era_medieval, disabled
+		Prerequisites: ~civ2_era_classic, ~!civ2_era_medieval, disabled
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1556,7 +1712,7 @@ civ2_diplomat:
 civ2_spy:
 	Inherits: ^civ2_base_unit
 	Buildable:
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_industrial, disabled
+		Prerequisites: ~civ2_era_industrial, disabled
 	Valued:
 		Cost: 500
 	Tooltip:
@@ -1577,7 +1733,7 @@ civ2_fighter:
 	Buildable:
 		Queue: Aircraft.CIV2
 		BuildPaletteOrder: 30
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_industrial, ~!civ2_era_modern
+		Prerequisites: ~civ2_era_industrial, ~!civ2_era_modern
 		Description: actor-yak.description
 	Valued:
 		Cost: 800
@@ -1587,6 +1743,8 @@ civ2_fighter:
 		AddToArmyValue: true
 	Health:
 		HP: 15000
+	Power:
+		Amount: -20
 	Repairable:
 		HpPerStep: 750
 #	ChangesHealth@SelfHealing:
@@ -1663,7 +1821,7 @@ civ2_bomber:
 	Buildable:
 		Queue: Aircraft.CIV2
 		BuildPaletteOrder: 50
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_industrial, ~!civ2_era_modern
+		Prerequisites: ~civ2_era_industrial, ~!civ2_era_modern
 		Description: actor-mig.description
 	Valued:
 		Cost: 1300
@@ -1673,6 +1831,8 @@ civ2_bomber:
 		AddToArmyValue: true
 	Health:
 		HP: 30000
+	Power:
+		Amount: -20
 	Repairable:
 		HpPerStep: 2000
 #	ChangesHealth@SelfHealing:
@@ -1740,7 +1900,7 @@ civ2_helicopter:
 	Inherits@eject: ^AircraftEjectOnDeath
 	Buildable:
 		BuildPaletteOrder: 40
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
+		Prerequisites: ~civ2_era_modern
 		Queue: Aircraft.CIV2
 		Description: actor-raheli.description
 	Valued:
@@ -1751,6 +1911,8 @@ civ2_helicopter:
 		AddToArmyValue: true
 	Health:
 		HP: 36000
+	Power:
+		Amount: -25
 	Repairable:
 		HpPerStep: 1750
 #	ChangesHealth@SelfHealing:
@@ -1796,7 +1958,7 @@ civ2_helicopter:
 	Selectable:
 		DecorationBounds: 1280, 1280
 	Voiced:
-		VoiceSet: RAVehicleVoice
+		VoiceSet: civ2_helicopter_voice
 	Parachutable: ##########
 		FallRate: 20
 		KilledOnImpassableTerrain: true
@@ -1838,7 +2000,9 @@ civ2_stealthfighter:
 		Name: Stealth Fighter
 	Buildable:
 		BuildPaletteOrder: 40
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
+		Prerequisites: ~civ2_era_modern
+	Power:
+		Amount: -30
 	Cloak:
 		InitialDelay: 15
 		CloakDelay: 90
@@ -1852,9 +2016,11 @@ civ2_stealthbomber:
 		Cost: 1500
 	Tooltip:
 		Name: Stealth Bomber
+	Power:
+		Amount: -40
 	Buildable:
 		BuildPaletteOrder: 40
-		Prerequisites: ~civ2_district_production_bronze, ~civ2_era_modern
+		Prerequisites: ~civ2_era_modern
 	Cloak:
 		InitialDelay: 15
 		CloakDelay: 90
@@ -1874,115 +2040,178 @@ civ2_trireme:
 	Buildable:
 		Prerequisites: ~civ2_naval_district, ~!civ2_era_classic
 		Queue: Naval.CIV2
-		Description: actor-wc2_human_elven_destroyer.description
+		Description: Basic naval unit, fires arrows.
 	Valued:
 		Cost: 200
 	Health:
 		HP: 32000
+	Power:
+		Amount: -10
 	Tooltip:
 		Name: Trireme
 	Turreted:
 		TurnSpeed: 28
 		Offset: 512,0,0
 	Armament@PRIMARY:
-		Weapon: wc2lightshipFire
+		Weapon: wc2arrowFire
 		LocalOffset: 208,0,48
 		MuzzleSequence: muzzle
 	AttackTurreted:
 	WithMuzzleOverlay:
 	WithSpriteTurret:
 	Voiced:
-		VoiceSet: wc2voicehumanship
+		VoiceSet: civ2_naval_voice
 
 civ2_caravel:
 	Inherits: civ2_trireme
 	Buildable:
 		BuildPaletteOrder: 120
 		Prerequisites: ~civ2_naval_district, ~civ2_era_classic, ~!civ2_era_medieval
+		Description: Better naval unit, fires catapult shots.
 	Valued:
 		Cost: 400
 	Health:
 		HP: 45000
 	Tooltip:
 		Name: Caravel
+	Armament@PRIMARY:
+		Weapon: civ2_catapultfire
+		LocalOffset: 208,0,48
+		MuzzleSequence: muzzle
+	Voiced:
+		VoiceSet: civ2_naval_voice
 
 civ2_galleon:
 	Inherits: civ2_trireme
 	Buildable:
 		BuildPaletteOrder: 120
 		Prerequisites: ~civ2_naval_district, ~civ2_era_classic, ~!civ2_era_medieval
+		Description: General naval unit, fires catapult shots.
 	Valued:
 		Cost: 400
 	Health:
 		HP: 50000
 	Tooltip:
 		Name: Galleon
+	Armament@PRIMARY:
+		Weapon: civ2_catapultfire
+		LocalOffset: 208,0,48
+		MuzzleSequence: muzzle
+	Voiced:
+		VoiceSet: civ2_naval_voice
 
 civ2_frigate:
 	Inherits: civ2_trireme
 	Buildable:
 		BuildPaletteOrder: 120
 		Prerequisites: ~civ2_naval_district, ~civ2_era_medieval, ~!civ2_era_industrial
+		Description: Sailing naval unit, fires cannon shots.
 	Valued:
 		Cost: 500
 	Health:
 		HP: 55000
 	Tooltip:
 		Name: Frigate
+	Armament@PRIMARY:
+		Weapon: civ2_wc2lightshipFire
+		LocalOffset: 208,0,48
+		MuzzleSequence: muzzle
+	Voiced:
+		VoiceSet: civ2_naval_voice
 
 civ2_ironclad:
 	Inherits: civ2_trireme
 	Buildable:
 		BuildPaletteOrder: 120
 		Prerequisites: ~civ2_naval_district, ~civ2_era_industrial, ~!civ2_era_modern
+		Description: Metal clad naval unit, fires cannon shots.
 	Valued:
 		Cost: 600
 	Health:
 		HP: 70000
 	Tooltip:
 		Name: Iron Clad
+	Armament@PRIMARY:
+		Weapon: civ2_wc2lightshipFire
+		LocalOffset: 208,0,48
+		MuzzleSequence: muzzle
 
 civ2_destroyer:
 	Inherits: civ2_trireme
 	Buildable:
 		BuildPaletteOrder: 120
 		Prerequisites: ~civ2_naval_district, ~civ2_era_modern
+		Description: Modern naval unit, fires missiles.
 	Valued:
 		Cost: 800
 	Health:
 		HP: 80000
 	Tooltip:
 		Name: Destroyer
+	Armament@AG:
+		Weapon: RA2MedusaAG
+		LocalOffset: 0,384,384, 0,0,384, 0,-384,384
+		LocalYaw: -75, 0, 75
+		MuzzleSequence: muzzle
 
 civ2_cruiser:
 	Inherits: civ2_trireme
 	Buildable:
 		BuildPaletteOrder: 120
 		Prerequisites: ~civ2_naval_district, ~civ2_era_industrial, ~!civ2_era_modern
+		Description: Modern naval unit, fires missiles, can hit air.
 	Valued:
 		Cost: 600
 	Health:
 		HP: 85000
 	Tooltip:
 		Name: Cruiser
+	Armament@AA:
+		Weapon: RA2Medusa
+		LocalOffset: 0,384,384, 0,0,384, 0,-384,384
+		LocalYaw: -75, 0, 75
+		MuzzleSequence: muzzle
+	Armament@AG:
+		Weapon: RA2MedusaAG
+		LocalOffset: 0,384,384, 0,0,384, 0,-384,384
+		LocalYaw: -75, 0, 75
+		MuzzleSequence: muzzle
+	AttackFrontal:
+		Voice: Attack
+		FacingTolerance: 0
 
 civ2_aegiscruiser:
 	Inherits: civ2_trireme
 	Buildable:
 		BuildPaletteOrder: 120
 		Prerequisites: ~civ2_naval_district, ~civ2_era_modern
+		Description: Modern naval unit, fires missiles, can hit air.
 	Valued:
 		Cost: 700
 	Health:
 		HP: 95000
 	Tooltip:
 		Name: Aegis Cruiser
+	Armament@AA:
+		Weapon: RA2Medusa
+		LocalOffset: 0,384,384, 0,0,384, 0,-384,384
+		LocalYaw: -75, 0, 75
+		MuzzleSequence: muzzle
+	Armament@AG:
+		Weapon: RA2MedusaAG
+		LocalOffset: 0,384,384, 0,0,384, 0,-384,384
+		LocalYaw: -75, 0, 75
+		MuzzleSequence: muzzle
+	AttackFrontal:
+		Voice: Attack
+		FacingTolerance: 0
 
 civ2_battleship:
 	Inherits: civ2_trireme
 	Buildable:
 		BuildPaletteOrder: 120
 		Prerequisites: ~civ2_naval_district, ~civ2_era_modern
+		Description: Modern naval unit, fires heavy cannon.
 	Valued:
 		Cost: 800
 	Health:
@@ -2002,12 +2231,24 @@ civ2_submarine:
 	Buildable:
 		BuildPaletteOrder: 120
 		Prerequisites: ~civ2_naval_district, ~civ2_era_modern
+		Description: Stealth naval unit, fires torpedos.
 	Valued:
 		Cost: 1000
 	Health:
 		HP: 45000
 	Tooltip:
 		Name: Submarine
+	Turreted:
+		TurnSpeed: 15
+		Offset: 512,0,0
+	Armament@PRIMARY:
+		Weapon: TorpTube
+		LocalOffset: 256,0,0
+	RenderRangeCircle:
+	Targetable:
+		TargetTypes: Ground, Water, Ship, Submarine
+	AttackFrontal:
+		FacingTolerance: 0
 	DetectCloaked:
 		DetectionTypes: Underwater
 		Range: 4c0
@@ -2022,16 +2263,42 @@ civ2_submarine:
 		IsPlayerPalette: true
 
 civ2_carrier:
-	Inherits: civ2_trireme
+	Inherits: ^BoatUnit
+	Inherits@effects: ^RA2VehicleBig
+	Inherits@Template: ^ArtilleryShipTemplate
+	Inherits@flag: ^CIV2UnitFlag
 	Buildable:
 		BuildPaletteOrder: 120
 		Prerequisites: ~civ2_naval_district, ~civ2_era_modern
+		Queue: Naval.CIV2
+		Description: Modern naval unit, unleashes aircraft.
 	Valued:
 		Cost: 1200
 	Health:
 		HP: 200000
+	Power:
+		Amount: -50
+	Selectable:
+		DecorationBounds: 2048, 2048
+	Mobile:
+		Speed: 40
+		TurnSpeed: 8
 	Tooltip:
 		Name: Carrier
+	AttackFrontal:
+		Voice: Attack
+		FacingTolerance: 0
+	CarrierMaster:
+		Actors: ra2hornet, ra2hornet, ra2hornet
+		RearmTicks: 150
+		RespawnTicks: 300
+		InstaRepair: true
+		SlaveDisposalOnKill: KillSlaves
+		SpawnAllAtOnce: false
+	Armament@PRIMARY:
+		Weapon: RA2CarrierTarget
+		Damage: 3000
+		ReloadDelay: 150
 
 civ2_transport:
 	Inherits@WC2Ship: ^WC2Ship
@@ -2039,6 +2306,7 @@ civ2_transport:
 	Buildable:
 		BuildPaletteOrder: 120
 		# Prerequisites: ~civ2_naval_district, ~civ2_era_industrial
+		Description: Modern naval unit, transports units.
 	Valued:
 		Cost: 300
 	Health:
@@ -2047,14 +2315,20 @@ civ2_transport:
 		Name: Transport
 
 civ2_cruisemsl:
-	Inherits: civ2_trireme
+	Inherits@WC2SHIP: ^WC2Ship
+	Inherits@flag: ^CIV2UnitFlag
+	Inherits@WC2Template: ^wc2_destroyer
 	Buildable:
 		BuildPaletteOrder: 120
-		# Prerequisites: ~civ2_naval_district, ~civ2_era_modern, disabled
+		Prerequisites: ~civ2_naval_district, ~civ2_era_modern, disabled
+		Queue: Naval.CIV2
+		Description: Water based explosive unit.
 	Valued:
 		Cost: 500
 	Health:
 		HP: 20000
+	Power:
+		Amount: -100
 	Tooltip:
 		Name: Cruise Missile
 	FireWarheadsOnDeathCA@bomb:
@@ -2076,6 +2350,22 @@ civ2_cruisemsl:
 		PauseOnCondition: disabled
 		ExclusiveDeploy: true
 		DeployType: Detonate
+	Voiced:
+		VoiceSet: wc2voicehumanship
+	Mobile:
+		Speed: 128
+	RevealsShroud:
+		Range: 7c0
+	DetectCloaked:
+		DetectionTypes: Underwater
+		Range: 4c0
+	RenderDetectionCircle:
+	Selectable:
+		Bounds: 1536, 1536
+	Turreted:
+		TurnSpeed: 28
+		Offset: 512,0,0
+
 ####################################################################################################
 #		UPGRADES
 ####################################################################################################
@@ -2108,6 +2398,8 @@ CIV2_ADVANCE_CONSTRUCTION:
 		Cost: 500
 	RenderSprites:
 		Image: civ2_advance_construction
+	# Voiced:
+	# 	VoiceSet: civ2_advance_voice
 
 CIV2_ADVANCE_MATHEMATICS:
 	Inherits: ^Upgrade

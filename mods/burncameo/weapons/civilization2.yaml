@@ -1,0 +1,76 @@
+civ2_catapultfire:
+	ReloadDelay: 180
+	Range: 9216
+	MinRange: 3072
+	Report: a_aoe1_catapult.wav
+	ValidTargets: Ground, Air
+	Projectile: Bullet
+		LaunchAngle: 56
+		Speed: 256
+		Inaccuracy: 256
+		Image: catapultfire
+	Warhead@1Dam: SpreadDamage
+		Spread: 512
+		Damage: 38250
+		ValidTargets: Ground, Air
+		Versus:
+			None: 120
+			Wood: 60
+			Light: 100
+			Medium: 80
+			Heavy: 60
+			Concrete: 25
+		DamageTypes: Prone50Percent, TriggerProne, SmallExplosionDeath
+	Warhead@2Eff: CreateEffect
+		ImpactSounds: explode.aud
+		Explosions: catapult_impact
+	Warhead@Percentage: HealthPercentageDamage
+		Damage: 38
+		Spread: 512
+		Delay: 5
+		DamageTypes: Prone100Percent, TriggerProne, FireDeath, Incendiary
+		Versus:
+			None: 120
+			Wood: 40
+			Light: 100
+			Medium: 80
+			Heavy: 60
+			Concrete: 20
+
+civ2_wc2lightshipFire:
+	ReloadDelay: 70
+	Range: 5c0
+	Report: a_civ2_cannon.wav
+	ValidTargets: Ground, Water, Air
+	Projectile: Bullet
+		Speed: 0c650
+		Image: wc2_cannon_projectile_medium
+	Warhead@1Dam: SpreadDamage
+		Spread: 128
+		Damage: 7875
+		ValidTargets: Ground, Water, Air
+		Versus:
+			None: 150
+			Wood: 50
+			Light: 112
+			Medium: 90
+			Heavy: 75
+			Concrete: 50
+		DamageTypes: Prone50Percent, TriggerProne, DefaultDeath
+	Warhead@Percentage: HealthPercentageDamage
+		Damage: 8
+		Spread: 128
+		Delay: 5
+		DamageTypes: Prone100Percent, TriggerProne, FireDeath, Incendiary
+		Versus:
+			None: 150
+			Wood: 50
+			Light: 112
+			Medium: 90
+			Heavy: 75
+			Concrete: 50
+	Warhead@2Eff: CreateEffect
+		Image: wc2_cannon_impact
+		Explosions: idle
+		ImpactSounds: explode.aud
+		ValidTargets: Ground, Water, Air

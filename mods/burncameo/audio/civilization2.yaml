@@ -1,0 +1,137 @@
+####################################################################################################
+#		VOICES
+####################################################################################################
+
+civ2_cavalry_voice:
+	DefaultVariant: .wav
+	Voices:
+		Select: a_civ2_cavalry
+		Attack: a_civ2_cavalry
+		Action: a_aoe1_cavalry_walk
+		Move: a_aoe1_cavalry_walk
+		Die: a_aoe1_cavalry_die
+		Build: a_civ2_cavalry
+		Burned: a_aoe1_cavalry_die
+		Zapped: a_aoe1_cavalry_die
+		Poisoned: a_aoe1_cavalry_die
+
+civ2_elephant_voice:
+	DefaultVariant: .wav
+	Voices:
+		Select: a_civ2_elephant
+		Attack: a_civ2_elephant
+		Action: a_aoe1_cavalry_walk
+		Move: a_aoe1_cavalry_walk
+		Die: a_aoe1_cavalry_die
+		Build: a_civ2_elephant
+		Burned: a_aoe1_cavalry_die
+		Zapped: a_aoe1_cavalry_die
+		Poisoned: a_aoe1_cavalry_die
+
+civ2_naval_voice:
+	DefaultVariant: .wav
+	Voices:
+		Select: a_aoe1_naval_what
+		Attack: a_aoe1_naval_what
+		Action: a_aoe1_naval_walk
+		Move: a_aoe1_naval_walk
+		Die: a_civ2_boatsink, a_aoe1_naval_die, a_aoe1_naval_die2
+		Build: a_aoe1_naval_what
+		Burned: a_civ2_boatsink, a_aoe1_naval_die, a_aoe1_naval_die2
+		Zapped: a_civ2_boatsink, a_aoe1_naval_die, a_aoe1_naval_die2
+		Poisoned: a_civ2_boatsink, a_aoe1_naval_die, a_aoe1_naval_die2
+
+civ2_seige_voice:
+	DefaultVariant: .wav
+	Voices:
+		Select: a_aoe1_seige_ready
+		Attack: a_aoe1_seige_ready
+		Action: a_aoe1_seige_walk
+		Move: a_aoe1_seige_walk
+		Die: a_aoe1_seige_die
+		Build: a_aoe1_seige_ready
+		Burned: a_aoe1_seige_die
+		Zapped: a_aoe1_seige_die
+		Poisoned: a_aoe1_seige_die
+
+civ2_mechinf_voice:
+	DefaultVariant: .wav
+	Voices:
+		Select: a_aoe1_start_engine
+		Attack: a_aoe1_start_engine
+		Action: a_aoe1_start_engine
+		Move: a_aoe1_start_engine
+		Die: a_aoe1_seige_die
+		Build: a_aoe1_start_engine
+		Burned: a_aoe1_seige_die
+		Zapped: a_aoe1_seige_die
+		Poisoned: a_aoe1_seige_die
+
+civ2_helicopter_voice:
+	DefaultVariant: .wav
+	Voices:
+		Select: a_civ2_helicopter
+		Attack: a_civ2_helicopter
+		Action: a_civ2_helicopter
+		Move: a_civ2_helicopter
+		Die: a_aoe1_seige_die
+		Build: a_civ2_helicopter
+		Burned: a_aoe1_seige_die
+		Zapped: a_aoe1_seige_die
+		Poisoned: a_aoe1_seige_die
+
+####################################################################################################
+#	  ADVANCES
+####################################################################################################
+
+# civ2_advance_voice:
+# 	VolumeModifier: 1.7
+# 	DefaultVariant: .wav
+# 	Voices:
+# 		Build: a_aoe1_advance
+
+####################################################################################################
+#	  STRUCTURES
+####################################################################################################
+
+civ2productiondistrictvoice:
+	VolumeModifier: 1.7
+	DefaultVariant: .wav
+	Voices:
+		Select: a_civ2_production_district
+
+civ2_resource_district_voice:
+	VolumeModifier: 1.7
+	DefaultVariant: .wav
+	Voices:
+		Select: a_civ2_resource_district
+
+civ2_housing_district_voice:
+	VolumeModifier: 1.7
+	DefaultVariant: .wav
+	Voices:
+		Select: a_aoe1_housing
+
+civ2_capital_district_voice:
+	VolumeModifier: 3
+	DefaultVariant: .wav
+	Voices:
+		Select: a_aoe1_capital_district
+
+civ2_guard_district_voice:
+	VolumeModifier: 1.7
+	DefaultVariant: .wav
+	Voices:
+		Select: a_aoe1_guard_district
+
+civ2_naval_district_voice:
+	VolumeModifier: 1.7
+	DefaultVariant: .wav
+	Voices:
+		Select: a_civ2_naval_district
+
+civ2_nuclear_missile_voice:
+	VolumeModifier: 1.7
+	DefaultVariant: .wav
+	Voices:
+		Select: a_civ2_nuclear_missile
